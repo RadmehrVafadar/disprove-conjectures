@@ -1,5 +1,9 @@
 # A counterexample to the proposed formula for OEIS A399993
 
+**Withdrawn from the hunt's count of new disproofs.**
+Two public disproofs appeared on December 2, 2026, before this repository's submission.
+The proof and checker below document an independently obtained witness at $n=365$. [Earlier disproof at $n=1201$](https://github.com/dumbjack/oeis-a399993-disproof/blob/7609eb4d3550fb8149704f2a62905923e0cc17a9/README.md) · [Earlier disproof at $n=284$](https://github.com/zhanfan-818/a399993-disproof/blob/5f5e84e510deaeffb7e7da772cc8d5b204e29c34/README.md)
+
 At $n=365$, the conjectured value is $425{,}208{,}326{,}400$, but an admissible arithmetic progression has middle term $340{,}402{,}233{,}600$.
 
 ## Statement
@@ -49,11 +53,14 @@ python proofs/oeis-a399993/verify.py
 python -m unittest discover -s proofs/oeis-a399993
 ```
 
-## Prior work
+## Earlier public disproofs
 
-No prior public disproof of the formula was found as of December 4, 2026.
-The entry's revision of December 1 states the conjecture and reports exhaustive verification for $n\le50$.
-Its table ends at 50 and its linked program describes how to compute individual terms. [OEIS revision](https://github.com/oeis/oeisdata/blob/69300b2bf22e51f574b763b527edd1b8f7a8fde7/seq/A399/A399993.seq) · [Author's table](https://oeis.org/A399993/b399993.txt) · [Author's program](https://oeis.org/A399993/a399993_2.txt)
+On December 2, 2026, `dumbjack` published an infinite family whose $n=1201$ instance uses the roots $210^3(23,37,47)$.
+All three squares have 7,203 divisors and their middle root is $342{,}657{,}000$, below the predicted $13\cdot330^3=467{,}181{,}000$. [Dated proof and Lean source](https://github.com/dumbjack/oeis-a399993-disproof/commit/7609eb4d3550fb8149704f2a62905923e0cc17a9)
 
-Searches covered the sequence identifier, author, equal-divisor condition, proposed formula, prime triple, scaling factors, and numerical witness.
-The primitive triple $(7,17,23)$ was already recorded in 2017 in a discussion of square progressions. [Earlier construction](https://math.stackexchange.com/questions/2382382/perfect-squares-relatively-prime-and-increasing-arithmetic-progression/2382521)
+Later that day, Shi Hanghang published the roots $17{,}160(7,17,23)$ at $n=284$.
+All three squares have 1,701 divisors and the middle root is $291{,}720$, below the predicted $308{,}880$.
+The same primitive triple appears in the $n=365$ witness above. [Dated manuscript and verification code](https://github.com/zhanfan-818/a399993-disproof/commit/5f5e84e510deaeffb7e7da772cc8d5b204e29c34)
+
+The repeat search found both publications through GitHub's public commit and repository indexes.
+The OEIS entry's December 1 revision records tests through $n=50$. [OEIS revision history](https://oeis.org/history?seq=A399993)
