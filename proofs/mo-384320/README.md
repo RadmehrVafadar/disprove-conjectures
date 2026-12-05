@@ -58,6 +58,7 @@ python -B -m unittest discover -s proofs/mo-384320 -v
 The checker verifies integer coverage by inspecting the bounded interval containing all progression heads and one complete residue period beyond each end.
 It verifies disjointness of both covers and the entire seven-cycle, then composes the affine maps on the infinite progression $2+\mathbb N_0$ to certify escape.
 The tests include the identity map, Fernando's earlier nonsurjective example, overlapping image progressions, and invalid cycle and escape certificates. [Witness](witness.json) · [Checker](verify.py) · [Tests](test_verify.py)
+The Lean proof gives an explicit inverse on the integers and proves the formula for every even iterate of $3$. [Formal proof](Proof.lean) · [Paper](paper.pdf) · [LaTeX source](paper.tex)
 
 ## Prior work
 

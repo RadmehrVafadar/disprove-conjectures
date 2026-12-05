@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries An integer bijection with periodic branch heads}\\[2pt]
+{\normalsize and an unbounded orbit}\\[5pt]
+December 5, 2026
+\end{center}
+
+Math777 asked whether every forward orbit of a certain surjection
+$f\colon\mathbb Z\to\mathbb Z$ must be finite~\cite{mse,mo}.
+The map is given by integer quadruples $(a_i,b_i,c_i,d_i)$ with
+$f(a_i+b_i n)=c_i+d_i n$ for all $n\in\mathbb N_0$.
+The domain and image progressions must each cover $\mathbb Z$.
+Each row must satisfy $a_ib_i,c_id_i\ge0$ and, if $b_i\ne d_i$,
+$(a_i-c_i)/(b_i-d_i)>0$.
+The remaining hypothesis requires that the forward orbit of every $a_i$ be finite.
+
+\textbf{Theorem.}
+There is a bijection with all five branch heads on one seven-cycle and with an unbounded orbit from $3$.
+
+\textit{Proof.}
+Use the following five rows, with $n\ge0$.
+\[
+\begin{array}{c|r|rrrr}
+x & f(x) & a_i & b_i & c_i & d_i\\
+\hline
+-7-8n & -5-8n & -7 & -8 & -5 & -8\\
+-3-8n & -2-2n & -3 & -8 & -2 & -2\\
+-1-4n & n & -1 & -4 & 0 & 1\\
+-2n & -3-4n & 0 & -2 & -3 & -4\\
+1+n & -1-8n & 1 & 1 & -1 & -8
+\end{array}
+\]
+On the input side, rows four and five cover the nonpositive even integers and all positive integers.
+The absolute values of the negative odd inputs in the first three rows occupy the respective residue classes $7$, $3$, and $\{1,5\}$ modulo $8$.
+On the output side, rows two and three cover the negative even and nonnegative integers.
+Among negative odd outputs, rows one, four, and five occupy the absolute-value residues $5$, $\{3,7\}$, and $1$ modulo $8$.
+Both sides are disjoint covers, and each row is a bijection onto its output progression.
+Every required sign product is nonnegative.
+The first row has $b_i=d_i$, and the remaining four quotients are $1/6$, $1/5$, $3/2$, and $2/9$.
+All five heads lie on the cycle
+\[
+1\longmapsto-1\longmapsto0\longmapsto-3\longmapsto-2
+\longmapsto-7\longmapsto-5\longmapsto1.
+\]
+
+For every positive $x$, rows five and three give
+\[
+x\ \longmapsto\ 7-8x=-1-4(2x-2)\ \longmapsto\ 2x-2.
+\]
+Thus $f^2(2+n)=2+2n$ for every $n\ge0$.
+Starting with $n=1$ gives $f^{2k}(3)=2+2^k$ for every $k\ge0$ by induction.
+Hence the orbit of $3$ is unbounded. \hfill$\square$
+
+\emph{Prior observation.}
+Ravi Fernando identified an escaping orbit in an earlier parity map whose image omits all negative integers, as he observed in the original discussion~\cite{fernando}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mse}
+Math777, \href{https://math.stackexchange.com/q/4025645}{Are the orbits of this discrete dynamical system bounded?}
+Mathematics Stack Exchange, February 14, 2021.
+\bibitem{mo}
+Math777, \href{https://mathoverflow.net/q/384320}{MathOverflow question 384320}, February 18, 2021.
+\bibitem{fernando}
+Ravi Fernando, \href{https://math.stackexchange.com/questions/4025645/\#comment8313978_4025645}{positive parity rules}
+and \href{https://math.stackexchange.com/questions/4025645/\#comment8313990_4025645}{note on lack of surjectivity in the original example},
+comments on Mathematics Stack Exchange question 4025645, 2021.
+\end{thebibliography}
+\end{document}
