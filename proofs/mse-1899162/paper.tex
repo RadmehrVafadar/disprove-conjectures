@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries An interior value below both endpoints}\\[3pt]
+{\normalsize in a rational recurrence}\\[6pt]
+December 5, 2026
+\end{center}
+
+Ewan Delanoy~\cite{source} considered the positive continuous functions on $I=[7/6,3/2]$ given by
+\[
+f_1(x)=2,\qquad f_2(x)=x,\qquad
+f_n(x)=\frac{1}{f_{n-1}(x)}+\frac{1}{f_{n-2}(x)} \quad (n\ge3).
+\]
+The question asks whether the minimum on $I$ always occurs at an endpoint for $n\ge2$.
+
+\textbf{Theorem.}
+At $n=183$ the interior point $5/4$ satisfies
+\[
+f_{183}(5/4)<\min\{f_{183}(7/6),\,f_{183}(3/2)\}.
+\]
+
+\textit{Proof.}
+Put $S=10^{36}$ and enclose $Sf_n(x)$ between two integers.
+Initial intervals for $n=1,2$ are $[2S,2S]$ and $[\lfloor Sx\rfloor,\lceil Sx\rceil]$.
+Given intervals $[a,b]$ and $[c,d]$ for two consecutive indices, the next interval is
+\[
+ \left[\left\lfloor\frac{S^2(b+d)}{bd}\right\rfloor,\,
+       \left\lceil\frac{S^2(a+c)}{ac}\right\rceil\right].
+\]
+The reciprocal decreases on the positive reals, so the next interval contains the scaled sum of the two reciprocals.
+The update preserves the bounds $S\le a,b,c,d\le2S$ valid at all three starting points.
+
+After $181$ integer updates, subtract the common integer
+$C=1414213562373095048801688724384\cdot10^6$ from both endpoints of each enclosure.
+\[
+\begin{array}{c|r|r}
+x&\mathrm{lower\ bound\ on\ } Sf_{183}(x)-C&\mathrm{upper\ bound}\\\hline
+7/6 &393372&393496\\
+5/4 &34502&34625\\
+3/2 &6242291&6242415
+\end{array}
+\]
+Subtracting the middle enclosure from each endpoint enclosure gives
+\[
+\begin{array}{c|r|r}
+e & \mathrm{lower\ bound\ on\ } S(f_{183}(e)-f_{183}(5/4)) &
+    \mathrm{upper\ bound}\\\hline
+7/6&358747&358994\\
+3/2&6207666&6207913
+\end{array}
+\]
+Both lower bounds are positive, and $7/6<5/4<3/2$.
+By continuity the minimum is attained, hence it occurs in the interior.
+\hfill$\square$
+
+\textit{Related result.}
+Rugh's global convergence proof~\cite{rugh} gives the same limit $\sqrt2$ for every positive pair of starting values.
+The comparison above concerns the order of three values at a single finite index.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+Ewan Delanoy, \href{https://math.stackexchange.com/q/1899162}{Minimize rational function on interval},
+Mathematics Stack Exchange, August 21, 2016.
+\bibitem{rugh}
+H.~H. Rugh, \href{https://math.stackexchange.com/a/1890938}{Proof of convergence for the reciprocal recurrence},
+Mathematics Stack Exchange, 2016.
+\end{thebibliography}
+\end{document}
