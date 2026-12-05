@@ -1,6 +1,14 @@
 # Prior-work search for 751f4064
 
-No prior public disproof found as of 2026-12-04.
+**Earlier public disproof found on 2026-12-04.**
+Adam Vajda published an 18-vertex cubic planar graph refuting normalized row 1151 on December 2, 2026.
+The earlier repository indexes the proof in the directory `autographforge-1151` and identifies the inequality by its row number.
+The original search missed this directory in the cited archive.
+A replay of Vajda's edge list gives total domination number 6 and a maximal-matching histogram of 488 at size 7, 766 at size 8 and 24 at size 9.
+Vajda's graph is bridgeless, while this repository's independently generated graph has two bridges.
+His subsequent construction yields an unbounded gap. [December 2 disproof](https://github.com/vjdad4m/maths/commit/8dc5a722cbc27e7a838f6af83b71c742abf9f58b) · [Earlier certificate](https://github.com/vjdad4m/maths/blob/8dc5a722cbc27e7a838f6af83b71c742abf9f58b/autographforge-1151/certificate.json) · [Unbounded family](https://github.com/vjdad4m/maths/commit/9676739a1549c50f26c1be4a35677da8b3f79f32)
+
+## Initial search record
 
 Ján Pastorek's release lists `751f4064` as `proposed`, with `min_maximal_matching_number` on the left and `total_domination_number` on the right.
 The statement is on physical line 1151 of the normalized list and 1206 of the raw list.

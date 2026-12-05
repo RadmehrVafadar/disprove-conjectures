@@ -1,5 +1,10 @@
 # An 18-vertex counterexample to AutoGraphForge 751f4064
 
+**Withdrawn from the hunt's count of new disproofs.**
+On December 2, 2026, Adam Vajda published a bridgeless 18-vertex counterexample to the exact inequality, indexed by normalized row 1151.
+The graph below has two bridges and the same two invariant values.
+Vajda also constructed a family with an unbounded gap. [Original disproof](https://github.com/vjdad4m/maths/commit/8dc5a722cbc27e7a838f6af83b71c742abf9f58b) · [Family](https://github.com/vjdad4m/maths/commit/9676739a1549c50f26c1be4a35677da8b3f79f32)
+
 AutoGraphForge proposes $\mu^*(G)\leq\gamma_t(G)$ for every nontrivial finite simple cubic planar graph $G$.
 Here $\mu^*$ is the smallest size of a maximal matching, and $\gamma_t$ is the smallest size of a set whose open neighborhoods cover every vertex, including the vertices in the set.
 The graph below has $\mu^*(G)=7$ and $\gamma_t(G)=6$. [Published conjecture, normalized line 1151](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1151) · [Release paper](https://arxiv.org/abs/2609.03478)

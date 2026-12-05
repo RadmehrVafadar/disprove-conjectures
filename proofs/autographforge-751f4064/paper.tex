@@ -13,6 +13,8 @@
 \end{center}
 Pastorek's catalog \cite{agf} proposes $\mu^*(G)\le\gamma_t(G)$ for every nontrivial cubic planar graph.
 Here $\mu^*$ is the smallest size of an inclusion-maximal matching, and $\gamma_t$ is the smallest size of a set $D$ meeting the open neighborhood of every vertex, including the vertices of $D$.
+Vajda previously refuted the inequality with a bridgeless graph on 18 vertices \cite{prior}.
+The witness below has two bridges.
 
 \begin{theorem}
 A connected simple cubic planar graph on 18 vertices has $\mu^*=7$ and $\gamma_t=6$.
@@ -47,12 +49,12 @@ In $C-8$ the top row is a triangle, the bottom row is a path of length two, and 
 Two edges touching the top row have adjacent top endpoints, and any two bottom edges intersect.
 A top and bottom edge share a column; a bottom edge and the remaining rung are joined through the middle of the bottom path.
 This exhausts the possible pairs and proves $\mu^*\ge2+2+3=7$.
-The edges $01,79,(4,15),(16,17),(10,12),(3,13),(2,11)$ form a matching leaving the independent set $\{5,6,8,14\}$, so equality holds.
+The edges $(0,1),(7,9),(4,15),(16,17),(10,12),(3,13),(2,11)$ form a matching leaving the independent set $\{5,6,8,14\}$, so equality holds.
 \end{proof}
 
 \begin{thebibliography}{9}
 \bibitem{agf} J. Pastorek, \href{https://arxiv.org/abs/2609.03478}{\emph{AutoGraphForge: Towards Automated Graph Theory Discovery}}, 2026.
 \href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1151}{Normalized conjecture list, line 1151}.
-\bibitem{related} S. Bahad{\i}r, \href{https://arxiv.org/abs/1907.11590}{\emph{On Total Domination and Minimum Maximal Matchings in Graphs}}, 2019.
+\bibitem{prior} A. Vajda, \href{https://github.com/vjdad4m/maths/commit/8dc5a722cbc27e7a838f6af83b71c742abf9f58b}{Cubic planar saturation versus total domination, normalized row 1151}, December 2, 2026.
 \end{thebibliography}
 \end{document}

@@ -8,7 +8,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
 | [AutoGraphForge f1c51f7c](proofs/autographforge-f1c51f7c/) | A 20-vertex cubic planar graph has two-rainbow domination number 10 under both coloring conventions and matching number 9. | [No prior public disproof found as of 2026-12-04](proofs/autographforge-f1c51f7c/prior-work.md) |
-| [AutoGraphForge 751f4064](proofs/autographforge-751f4064/) | On an 18-vertex cubic planar graph, a smallest maximal matching has 7 edges and a smallest total dominating set has 6 vertices. | [No prior public disproof found as of 2026-12-04](proofs/autographforge-751f4064/prior-work.md) |
+| [AutoGraphForge 751f4064](proofs/autographforge-751f4064/) | On an 18-vertex cubic planar graph, a smallest maximal matching has 7 edges and a smallest total dominating set has 6 vertices. | [Adam Vajda's earlier 18-vertex disproof](https://github.com/vjdad4m/maths/commit/8dc5a722cbc27e7a838f6af83b71c742abf9f58b) |
 | [Graffiti.pc 394](proofs/wowii-394/) | A 16-vertex graph gives $9>8$. | [Earlier disproof](https://github.com/vjdad4m/maths/commit/683931b0003f1aa99c4b27e70896e6e514998fb9) |
 | [Graffiti.pc 392f](proofs/wowii-392f/) | A 31-vertex graph gives $17>16$. | [Earlier disproof using the same block](https://github.com/ronak14p/wowii-392e-lean/commit/6f8839ef2ac17503b1db111d92362b7d306f1a63) |
 | [AutoGraphForge 94acc505](proofs/agf-94acc505/) | A 34-vertex tree gives $27>25$. | [Already implied by a published burning bound](https://arxiv.org/abs/1511.06023) |
