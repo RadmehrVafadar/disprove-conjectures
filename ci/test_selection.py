@@ -1,6 +1,6 @@
 import unittest
 
-from check_proofs import select_changed
+from check_proofs import mathlib_imports, select_changed
 
 
 class Changes(unittest.TestCase):
@@ -15,6 +15,7 @@ class Changes(unittest.TestCase):
             "Hunt.lean",
             "Hunt/Graph.lean",
             "ci/lean-linux.sha256",
+            "ci/mathlib/lake-manifest.json",
             ".github/workflows/proofs.yml",
         ):
             with self.subTest(path=path):
@@ -23,6 +24,13 @@ class Changes(unittest.TestCase):
     def test_deleted_proof_and_front_page(self):
         self.assertEqual(
             select_changed({"a"}, ["proofs/removed/Proof.lean", "README.md"]), []
+        )
+
+    def test_only_mathlib_proofs_request_their_imports(self):
+        self.assertEqual(mathlib_imports("import Hunt.Rook\n"), [])
+        self.assertEqual(
+            mathlib_imports("import Hunt.Rook\nimport Mathlib.Data.Real.Basic\n"),
+            ["Mathlib.Data.Real.Basic"],
         )
 
 

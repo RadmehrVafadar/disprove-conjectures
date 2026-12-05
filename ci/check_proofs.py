@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROOFS = ROOT / "proofs"
+MATHLIB_PROJECT = ROOT / "ci" / "mathlib"
 SHARED = {"lean-toolchain", "lakefile.toml", "lake-manifest.json", "Hunt.lean"}
 
 
@@ -53,17 +54,42 @@ def select_changed(results, paths):
 
 
 def run(args, **kwargs):
-    subprocess.run(args, cwd=ROOT, check=True, **kwargs)
+    kwargs.setdefault("cwd", ROOT)
+    subprocess.run(args, check=True, **kwargs)
+
+
+def mathlib_imports(source):
+    return re.findall(r"^import (Mathlib(?:\.\w+)*)\s*$", source, re.MULTILINE)
+
+
+def prepare_mathlib(names):
+    imports = set()
+    for name in names:
+        proof = PROOFS / name / "Proof.lean"
+        if proof.is_file():
+            imports.update(mathlib_imports(proof.read_text(encoding="utf-8")))
+    if imports:
+        if (MATHLIB_PROJECT / "lean-toolchain").read_text().strip() != (
+            ROOT / "lean-toolchain"
+        ).read_text().strip():
+            raise ValueError(
+                "the mathlib project and the root require different Lean releases"
+            )
+        run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=MATHLIB_PROJECT)
+        run(["lake", "build", "Hunt"], cwd=MATHLIB_PROJECT)
 
 
 def check_lean(folder):
     source = (folder / "Proof.lean").read_text(encoding="utf-8")
+    project = (
+        ["lake", "--dir", str(MATHLIB_PROJECT)] if mathlib_imports(source) else ["lake"]
+    )
     # Ask Lean for the transitive axioms of the actual result declaration.
     with tempfile.TemporaryDirectory() as tmp:
         audit = Path(tmp) / "Audit.lean"
         audit.write_text(source + "\n#print axioms counterexample\n", encoding="utf-8")
         result = subprocess.run(
-            ["lake", "env", "lean", "-DwarningAsError=true", str(audit)],
+            [*project, "env", "lean", "-DwarningAsError=true", str(audit)],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -123,6 +149,7 @@ def main():
     parser.add_argument("--head", default="HEAD")
     args = parser.parse_args()
     names = affected(args.base, args.head)
+    mathlib_error = None
     if args.mode == "list":
         print("\n".join(names))
         return 0
@@ -133,6 +160,10 @@ def main():
             raise ValueError(f"expected Lean {pin}, found {version.strip()}")
         run(["lake", "build"])
         run(["lake", "env", "lean", "-DwarningAsError=true", "ci/TestGraph.lean"])
+        try:
+            prepare_mathlib(names)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            mathlib_error = error
     failures = []
     verified = []
     for name in names:
@@ -140,6 +171,10 @@ def main():
         folder = PROOFS / name
         try:
             if args.mode == "lean":
+                if mathlib_error is not None and mathlib_imports(
+                    (folder / "Proof.lean").read_text(encoding="utf-8")
+                ):
+                    raise ValueError(f"mathlib setup failed: {mathlib_error}")
                 check_lean(folder)
                 verified.append(name)
             elif args.mode == "paper":
