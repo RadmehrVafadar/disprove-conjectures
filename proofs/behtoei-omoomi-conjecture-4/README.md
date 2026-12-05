@@ -55,6 +55,7 @@ ruff check proofs/behtoei-omoomi-conjecture-4
 The checker exhausts all 4,225 pairs $(a,b)$ of admissible row and column counts and computes the final bound with integers.
 An independent check maximizes the product at each fixed sum.
 The controls include the connected product $K_2\square K_2$, an invalid factor order, and a false counting certificate.
+The [Lean proof](Proof.lean) counts the cells for an arbitrary proper locating coloring on the full board. [Paper](paper.pdf) · [LaTeX source](paper.tex)
 
 ## Prior work
 

@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries A Cartesian product requiring at least four extra locating colors}\\[5pt]
+December 5, 2026
+\end{center}
+
+In a proper coloring of a connected graph, the \emph{code} of a vertex gives
+its shortest distances to each of the nonempty color classes, in a fixed order.
+A coloring is \emph{locating} if all vertices have distinct codes.
+Write $\chi_L(G)$ for the minimum number of colors in a locating coloring of $G$.
+Behtoei and Omoomi~\cite{bo} conjectured that connected graphs $G,H$ satisfy
+\[
+ \chi_L(G\square H)\le\max\{\chi_L(G),\chi_L(H)\}+3.
+\]
+
+\textbf{Theorem.}
+The Cartesian product $K_{64}\square K_{64}$ requires at least $68$ locating colors.
+
+\textit{Proof.}
+Both factors are connected, and $\chi_L(K_{64})=64$ because every pair of
+distinct vertices is adjacent and the singleton classes distinguish all vertices.
+The product is a $64$ by $64$ board with edges between distinct cells in a common line
+(row or column).
+Cells in different rows and columns are at distance two via a cross-corner.
+
+Suppose the board has a locating coloring with at most 67 colors.
+Pad the palette to 67 names with unused names.
+Every line contains 64 distinct colors and omits exactly three names.
+Write $R_i,C_j$ for the sets of names omitted from row $i$ and column $j$,
+and $P_{ij}=R_i\cap C_j$.
+For every occurring color, its distance from $(i,j)$ is zero at its own color,
+two for members of $P_{ij}$, and one otherwise.
+Consequently the pair consisting of a cell's color and its set $P_{ij}$ determines its code.
+For each set $P$ there are at most 67 cells with $P_{ij}=P$.
+
+For a nonempty $P$, count the rows whose omitted set contains $P$ by $a_P$,
+and the columns whose omitted set contains $P$ by $b_P$.
+The number of cells with $P_{ij}=P$ is at most $\min(67,a_P b_P)$.
+For all nonnegative integers $a,b$,
+\[
+ \min(67,ab)\le4(a+b).
+\]
+If $a+b\ge17$, the right side is at least $68$.
+Otherwise $4ab\le(a+b)^2\le16(a+b)$.
+Each line contributes the seven nonempty subsets of its three omitted names, hence
+\[
+ \sum_{P\ne\varnothing}a_P=\sum_{P\ne\varnothing}b_P=64\cdot7.
+\]
+Counting the empty pattern separately and adding the bounds for the other patterns gives
+\[
+ 4096\le67+4(64\cdot7+64\cdot7)=3651.
+\]
+Thus the board needs at least 68 colors, and the conjecture allows 67.
+\hfill$\square$
+
+Sabeghi et al.~\cite{edge} assert a formula for a corresponding edge-coloring invariant
+which would also violate the conjecture on large squares.
+Their lower-bound argument concerns a chosen coloring, and the asserted formula
+already fails for the five-by-five board~\cite{five}.
+
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}
+\bibitem{bo} A. Behtoei and B. Omoomi,
+\href{https://arxiv.org/abs/1106.3453}{On the locating chromatic number of the Cartesian product of graphs},
+\emph{Ars Combin.} \textbf{126} (2016), 221--235, Conjecture 4.
+\bibitem{edge} N. Sabeghi et al.,
+\href{https://doi.org/10.1155/ijmm/8290780}{Resolving edge colorings: exact results and a tabu search heuristic},
+\emph{Int. J. Math. Math. Sci.} (2026), Art. 8290780.
+\bibitem{five} \href{https://github.com/RadmehrVafadar/disprove-conjectures/tree/32302fb2c30b0fb82259e775ea719c3ba7ecdc13/proofs/behtoei-omoomi-conjecture-2}{Seven colors locate the five-by-five rook graph}, December 5, 2026.
+\end{thebibliography}
+\end{document}
