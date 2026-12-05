@@ -54,3 +54,7 @@ For each such pair $(H,Z)$, the forced threes are exactly the sole neighbors in 
 Giving all other guards label two, and the remaining positive vertices label one, produces the cheapest admissible labeling for that pair.
 This calculation uses the full edge list and requires no clique decomposition.
 The tests also check the displayed labeling, the complete graph $K_4$, low-degree and disconnected graphs, and the optimizer against all labelings of all 64 simple graphs on four numbered vertices. [Prior-work search](prior-work.md)
+
+The [Lean theorem](Proof.lean) checks all 256 possible labelings of a four-clique and proves a lower bound of 14 for every admissible labeling of the full graph.
+It also verifies the graph hypotheses and the labeling attaining 14.
+The [paper](paper.pdf) presents the proof in one page. [LaTeX source](paper.tex)

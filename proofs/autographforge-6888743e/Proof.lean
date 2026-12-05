@@ -1,12 +1,10 @@
-import Hunt.Graph
+import Hunt.DoubleRoman
 
 set_option maxRecDepth 10000
 set_option maxHeartbeats 5000000
 
 namespace PrismRing
-open Hunt Hunt.Graph
-
-abbrev Label := Fin 4
+open Hunt Hunt.Graph Hunt.DoubleRoman
 
 def graph : Graph := ⟨18,
   [(0,1), (0,2), (0,15), (1,2), (1,4), (2,5), (3,4), (3,5), (3,6), (4,5),
@@ -16,17 +14,6 @@ def graph : Graph := ⟨18,
 def hypotheses (g : Graph) : Prop :=
   g.simple = true ∧ 2 ≤ g.order ∧ g.connected = true ∧
   g.vertices.all (fun u => g.degree u == 3) = true
-
-def guarded (label : Label) (neighbors : List Label) : Bool :=
-  decide (2 ≤ label.val) || neighbors.any (fun n => n.val == 3) ||
-    (if label.val == 1 then neighbors.any (fun n => n.val == 2)
-     else decide (2 ≤ neighbors.countP (fun n => n.val == 2)))
-
-def Valid (g : Graph) (f : Nat → Label) : Prop :=
-  ∀ v, v < g.order → guarded (f v) ((g.neighbors v).map f) = true
-
-def weight (g : Graph) (f : Nat → Label) : Int :=
-  (g.vertices.map (fun v => ((f v).val : Int))).sum
 
 def independent (g : Graph) (s : BitVec g.order) : Bool :=
   g.edges.all fun (u,v) => !(s.getLsbD u && s.getLsbD v)

@@ -1,0 +1,89 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A triangle of four-cliques}\\[4pt]
+{\normalsize A counterexample for outer-independent double Roman domination}
+\end{center}
+
+For a finite simple graph $G$, an \emph{outer-independent double Roman
+dominating function} is a labeling $f:V(G)\to\{0,1,2,3\}$ satisfying three
+conditions.
+The vertices labeled zero form an independent set.
+Each zero has a neighbor labeled three or two distinct neighbors labeled two.
+Each one has a neighbor labeled two or three.
+Write $\gamma_{\mathrm{oidR}}(G)$ for the minimum total weight
+$\sum_{v\in V(G)}f(v)$ of such a labeling~\cite{ahangar}.
+
+Omar and Bouchou~\cite{omar} proposed that
+$\gamma_{\mathrm{oidR}}(G)\le n+1$ for graphs of order $n$ and minimum degree
+at least three.
+Their conclusion explicitly poses the conjecture for connected graphs.
+
+\begin{theorem}
+The connected graph $K_3\circ K_3$ has order $12$, minimum degree $3$, and
+$\gamma_{\mathrm{oidR}}(K_3\circ K_3)=14>13$.
+\end{theorem}
+\begin{proof}
+Take three disjoint four-cliques $A,B,C$.
+Choose one vertex in each clique and join the three chosen vertices pairwise.
+These are the attachment vertices of the corona.
+They have degree five, all nine remaining vertices have degree three, and the
+triangle of attachment vertices makes the graph connected.
+
+Consider any admissible labeling.
+A four-clique contains at most one zero.
+If its weight were at most three, its labels would therefore have to be
+$0,1,1,1$.
+At least one of these ones is away from the attachment vertex and has no
+neighbor labeled two or three, which is impossible.
+Thus each clique has weight at least four.
+
+At weight four the only possible label multisets are
+$\{1,1,1,1\}$ and $\{0,1,1,2\}$.
+The first again leaves a one undefended.
+In the second the zero has only one neighbor labeled two inside the clique
+and none labeled three there.
+Only the attachment vertex can receive help from outside the clique, so it
+must carry this zero.
+Since the three attachment vertices form a triangle, at most one clique can
+have weight four.
+The total weight is therefore at least $4+5+5=14$.
+
+The following labeling lists the attachment vertex first in each row.
+\[
+\begin{array}{c|cccc}
+A & 0&2&1&1\\
+B & 3&0&1&1\\
+C & 3&0&1&1
+\end{array}
+\]
+The three zeros are independent and each sees a three.
+Every one sees a two or a three in its own clique.
+The weight is fourteen, proving equality.
+\end{proof}
+
+The authors' earlier examples $K_p\circ K_1$ and $K_p\circ K_2$ have minimum
+degrees one and two.
+The corona formula of Mojdeh et al.~\cite{mojdeh} applies when the attached
+factor $H$ satisfies $\Delta(H)\le |V(H)|-2$.
+Here $H=K_3$ has $\Delta(H)=2$.
+
+\begin{thebibliography}{9}\small
+\bibitem{ahangar} H.~Abdollahzadeh Ahangar, M.~Chellali and S.~M.~Sheikholeslami,
+\href{https://doi.org/10.1016/j.amc.2019.124617}{Outer independent double Roman domination},
+Appl.\ Math.\ Comput.\ 364 (2020), 124617.
+\bibitem{omar} A.~Omar and A.~Bouchou,
+\href{https://moad2024.sciencesconf.org/572492/document}{Solving Outer-Independent Double Roman Domination Problems},
+MOAD (2024), Conjecture~2 and conclusion.
+\bibitem{mojdeh} D.~A.~Mojdeh, B.~Samadi, Z.~Shao and I.~G.~Yero,
+\href{https://arxiv.org/abs/1909.01775}{Outer independent double Roman domination number of graphs},
+arXiv:1909.01775 (2019), Theorem~12.
+\end{thebibliography}
+\end{document}
