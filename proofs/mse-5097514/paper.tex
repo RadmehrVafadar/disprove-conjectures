@@ -1,0 +1,52 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A sharp bound on good edges in a bipartite graph\par}
+\vspace{4pt}
+{\small A counterexample to the proposed maximum of 84}
+\end{center}
+
+Let $G=(U,V,E)$ be a finite simple bipartite graph.
+Write $d(x)$ for the number of edges incident to $x$.
+An edge $uv$, with $u\in U$ and $v\in V$, is \emph{good} if $d(u)>d(v)$.
+Racunity \cite{question} proposed that the maximum number of good edges might be 84 when $|U|=25$, $|V|=26$, $|E|=105$, and every vertex has positive degree.
+
+\begin{theorem}
+Under these hypotheses the maximum number of good edges is 100.
+\end{theorem}
+\begin{proof}
+Take five disjoint copies of $K_{4,5}$, each with its four-vertex part in $U$, and one disjoint copy of $K_{5,1}$ with its five-vertex part in $U$.
+The two parts have sizes $5\cdot4+5=25$ and $5\cdot5+1=26$.
+All vertices have positive degree, and there are $5\cdot20+5=105$ edges.
+Each edge of a $K_{4,5}$ is good because $5>4$.
+Each edge of the star has degrees $1$ and $5$ in that order.
+Exactly $5\cdot20=100$ edges are good.
+
+For the upper bound, suppose at most four edges fail to be good.
+These edges meet at most four vertices of $U$, so there is a set $S\subset U$ of 21 vertices incident only to good edges.
+For each $u\in S$, every neighbor has degree at most $d(u)-1$, and hence $d(u)\ge2$.
+Counting each vertex of $V$ once by its incident edges, as in \cite{count}, gives
+\[
+  26=\sum_{uv\in E}\frac1{d(v)}
+    \ \ge\ \sum_{u\in S}\frac{d(u)}{d(u)-1}
+    \ =\ 21+\sum_{u\in S}\frac1{d(u)-1}.
+\]
+The other four vertices in $U$ each have positive degree, so
+$\sum_{u\in S}(d(u)-1)\le105-4-21=80$.
+By Cauchy--Schwarz, the right side of the displayed inequality is at least
+$21+21^2/80=2121/80>26$.
+This contradiction forces at least five of the 105 edges to fail, proving optimality.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{question} Racunity, \href{https://math.stackexchange.com/q/5097514}{Maximum number of edges $(u,v)$ in a bipartite graph with $\deg(u)>\deg(v)$}, Mathematics Stack Exchange, question 5097514 (2025).
+\bibitem{count} Behrad, \href{https://math.stackexchange.com/a/5036755}{Answer on reciprocal-degree counting in a bipartite graph}, Mathematics Stack Exchange, answer 5036755 (2025).
+\end{thebibliography}
+\end{document}

@@ -53,6 +53,9 @@ The checker accepts a JSON array giving each left vertex's right neighbors, numb
 It enforces the part sizes, simplicity, the edge count and the absence of isolated vertices before comparing degrees.
 The tests independently count the witness by transposing its incidence matrix, check an admissible 16-good-edge graph, and exercise missing edges, isolates and parallel edges.
 
+The [Lean proof](Proof.lean) checks the original hypotheses and the witness's 100 good edges by kernel reduction with Lean 4.26.0.
+The [paper](paper.pdf) gives the construction and the proof of the upper bound. [LaTeX source](paper.tex)
+
 ## Prior-work search
 
 No prior public disproof found as of 2026-12-05 UTC.
