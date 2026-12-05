@@ -60,6 +60,8 @@ Cramer's rule on the nine reachable nonempty states expresses the initial series
 If $P=-t^{24}$ and $Q=1+t^2+2t^4+t^6+t^8$, then $AQ-BP$ has degree at most $159$.
 Consequently the $160$ exact equalities $[t^n](QF_\omega-P)=0$ for $0\le n\le159$ establish the rational identity in every degree.
 The checker also exhausts all possible geometric-sum factors by integer polynomial division.
+The [Lean proof](Proof.lean) counts signed compositions by a finite recurrence, proves its period of 24 from degree 17, and verifies the reduced denominator and its obstruction to a geometric-sum factorization.
+The [paper](paper.pdf) gives the determinant calculation. [LaTeX source](paper.tex)
 A separate symbolic calculation evaluated the two determinants in Cramer's rule over $\mathbb Z[t]$, obtaining $-t^{24}/((1+t^4)(t^2-t+1)(t^2+t+1))$ after cancellation.
 
 From the repository root, run these commands with standard-library Python.

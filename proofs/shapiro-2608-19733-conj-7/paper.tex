@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries A reduced denominator outside Shapiro's proposed family}\\[5pt]
+December 5, 2026
+\end{center}
+
+For a composition $\omega$ of positive integers, its descendants are the compositions
+obtained by any number of adjacent merges or insertions of the part two.
+Each distinct descendant $\eta$ contributes $(-1)^{\ell(\eta)}t^{|\eta|}$
+to $F_\omega(t)$, where $\ell$ counts parts and $|\cdot|$ sums them.
+Shapiro conjectured that for an \emph{anchored} composition (a single part, or two odd
+end parts), the reduced denominator is a product of factors
+$\Phi_B(t)=(1-t^B)/(1-t^2)$ for positive even periods $B$~\cite{shapiro}.
+
+\textbf{Theorem.}
+The anchored composition $\omega=(3,3,1,7)$ gives, with $u=t^2$,
+\[
+ F_\omega(t)=\frac{-u^{12}}{(1+u^2)(1+u+u^2)}.
+\]
+Its reduced denominator is not a product of the proposed factors.
+
+\textit{Proof.}
+Let $p=(0,3,6,7,14)$ be the prefix sums.
+After reading a word of parts, retain the set $S$ of possible numbers of original
+parts consumed.
+The initial state is $\{0\}$, and a final state accepts when it contains 4.
+For a letter $v\ge1$ put
+\[
+ T_v(S)=\{j:\ k\in S,\ k\le j\le4,\ v-(p_j-p_k)\in 2\mathbb Z_{\ge0}
+                \ \hbox{for some }k\}.
+\]
+This allows a consecutive block of original parts plus any number of inserted twos,
+including a block with no original part.
+By the membership criterion of~\cite[Lemma 1]{shapiro}, the accepted words are exactly
+the descendants, and each word follows a unique path through the sets $S$.
+
+Encode $S$ by $\sum_{j\in S}2^j$.
+The reachable nonempty states in the order used below have masks
+$1,2,5,10,21,4,20,8,16$.
+Write $H_S$ for the signed enumerator of accepted continuations, setting
+$H_\varnothing=0$.
+Splitting off the first letter gives
+$H_S={\bf1}_{4\in S}-\sum_{v\ge1}t^v H_{T_v(S)}$.
+Since all prefix differences are at most 14, the targets for $v=14,15$ repeat
+for all larger letters of the same parity.
+Use $w_v=(1-t^2)t^v$ for $1\le v\le13$ and $w_{14}=t^{14}$, $w_{15}=t^{15}$.
+Multiplying the nine equations by $1-t^2$ gives $MH=b$ with
+\[
+ M_{S,R}=(1-t^2){\bf1}_{S=R}
+    +\sum_{1\le v\le15:\ T_v(S)=R}w_v,\qquad
+ b_S=(1-t^2){\bf1}_{4\in S}.
+\]
+Put $D=(t^2-1)^4(t^2+1)^3(t^4+1)$.
+Direct polynomial elimination gives
+$\det M=D(t^4+1)(t^4+t^2+1)$ and $\det M_1=-t^{24}D$,
+where $M_1$ replaces the first column of $M$ by $b$.
+Cramer's rule gives the displayed formula.
+An independent check computes the signed coefficients through degree 159.
+This suffices because the two determinants have degree at most $9\cdot15$,
+so cross-multiplying the proposed formula has degree at most $135+24$.
+
+The numerator is a monomial and the denominator has constant term one.
+In $u$, the denominator has degree four and value six at one.
+Each nonconstant proposed factor $1+\cdots+u^{m-1}$ has degree $m-1$ and value
+$m\ge2$ at one.
+To get six one must take either length six, giving degree five, or lengths two
+and three, giving degree three.
+Neither gives degree four. \hfill$\square$
+
+\begin{thebibliography}{1}\setlength{\itemsep}{0pt}
+\bibitem{shapiro} B. Shapiro,
+\href{https://arxiv.org/abs/2608.19733v2}{Real polynomials with given multiplicities of real roots:
+bigraded resonance and principal-stratum homology}, arXiv:2608.19733v2 (2026),
+Lemma 1 and Conjecture 7, Section 7.6.
+\end{thebibliography}
+\end{document}
