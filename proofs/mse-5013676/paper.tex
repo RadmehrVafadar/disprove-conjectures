@@ -1,0 +1,69 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries An interior maximum for Sottocornola's function}\\[5pt]
+December 5, 2026
+\end{center}
+
+Let $f:[0,1]\to\mathbb R$ be differentiable and non-increasing with $f(0)=1$ and $f(1)=0$.
+Sottocornola~\cite{source} asked whether the function
+\[
+G(x,y)=(f(x)-xf'(x))(f(y)-yf'(y))-2xyf'(x)f'(y)
+\]
+must attain its maximum on the boundary of $[0,1]^2$.
+
+\textbf{Theorem.}
+There is a continuously differentiable, strictly decreasing $f$ for which the boundary maximum is $10/9$ and the unique global maximum is $92/81$ at $(1/5,1/5)$.
+
+\textit{Proof.}
+Put $r=1/5$ and define
+\[
+f(x)=
+\begin{cases}
+1-\dfrac{25}{9}x^2,&0\le x\le r,\\[3pt]
+\dfrac{10}{9}(1-x),&r\le x\le1.
+\end{cases}
+\]
+Both pieces have value $8/9$ and derivative $-10/9$ at $r$.
+Each is strictly decreasing, and the endpoint values are $1$ and $0$.
+
+Write $h(x)=-xf'(x)$ and $A(x)=f(x)+h(x)$, so $G(x,y)=A(x)A(y)-2h(x)h(y)$.
+The functions on the two intervals are
+\[
+\begin{array}{c|cc}
+&0\le x\le r&r\le x\le1\\ \hline
+A(x)&1+25x^2/9&10/9\\
+h(x)&50x^2/9&10x/9 .
+\end{array}
+\]
+In particular, $0\le h(x)$ and $A(x)\le 10/9$.
+The left edge gives $G(0,y)=A(y)\le10/9$, with equality at $y=r$.
+On the right edge,
+\[
+ G(1,y)=\frac{10}{9}\bigl(f(y)-h(y)\bigr)\le\frac{10}{9}.
+\]
+Symmetry covers the other two edges.
+At the interior point $(r,r)$,
+\[
+G(r,r)=\left(\frac{10}{9}\right)^2-2\left(\frac{2}{9}\right)^2
+      =\frac{92}{81}>\frac{10}{9}.
+\]
+
+For fixed $y$, the table shows that $G(x,y)$ is affine in $x^2$ to the left of $r$ and affine in $x$ to the right.
+The same holds in $y$.
+On each rectangle cut out by $x=r$ and $y=r$, successive interpolation therefore expresses $G$ as a convex combination of its four corner values.
+The bound on the eight boundary corners makes $(r,r)$ the unique global maximizer.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{source}
+Nicola Sottocornola, \href{https://math.stackexchange.com/q/5013676}{Max of a 2 variable function on a compact set}, Mathematics Stack Exchange, December 20, 2024.
+\end{thebibliography}
+\end{document}
