@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries A cubic planar graph separating two domination parameters\par}
+\vspace{4pt}{\small AutoGraphForge 751f4064}
+\end{center}
+Pastorek's catalog \cite{agf} proposes $\mu^*(G)\le\gamma_t(G)$ for every nontrivial cubic planar graph.
+Here $\mu^*$ is the smallest size of an inclusion-maximal matching, and $\gamma_t$ is the smallest size of a set $D$ meeting the open neighborhood of every vertex, including the vertices of $D$.
+
+\begin{theorem}
+A connected simple cubic planar graph on 18 vertices has $\mu^*=7$ and $\gamma_t=6$.
+\end{theorem}
+\begin{proof}
+Make three blocks, joined by bridges $4$--$15$ and $1$--$8$.
+For $A$, subdivide edge $5$--$14$ of the complete graph on $5,14,16,17$ with vertex $4$.
+For $B$, take the complete bipartite graph on parts $\{0,9,15\}$ and $\{1,6,7\}$ and delete $15$--$1$.
+For $C$, take the triangular prism on triangles $(2,10,11)$ and $(3,12,13)$ with respective rungs, and subdivide $12$--$13$ with vertex $8$.
+The two bridges restore degree three at the four deficient vertices.
+The end blocks are planar subdivisions.
+Draw $B$ as three paths from $6$ to $7$ via $0,9,15$, then connect $1$ to $0,9$ inside their shared face.
+Joining the blocks by bridges preserves planarity.
+
+The neighborhoods of $0,1,2,3,4,5$ are respectively
+\[
+ \{1,6,7\},\quad \{0,8,9\},\quad \{3,10,11\},\quad
+ \{2,12,13\},\quad \{5,14,15\},\quad \{4,16,17\}.
+\]
+They partition all vertices, and no open neighborhood contains more than three vertices, so $\gamma_t=6$.
+
+A maximal matching must cover every edge by an incident matching edge.
+The four edges between $\{0,9\}$ and $\{6,7\}$ force at least two internal matching edges in $B$: neither bridge touches their endpoints, and one internal edge misses a vertex of each part.
+At least two matching edges occur in $A$ together with its bridge.
+Without the bridge, one edge can cover at most five of the seven internal edges; with the bridge, $16$--$17$ still needs covering.
+
+At least three matching edges occur in $C$ together with its bridge.
+If the bridge is used, eight edges of $C-8$ need internal coverage, requiring at least two more edges.
+Without the bridge, two matching edges can cover all ten internal edges only if each covers five and no edge is counted twice.
+Thus both avoid $8$ and their endpoints have no edge between them.
+In $C-8$ the top row is a triangle, the bottom row is a path of length two, and the three rungs join corresponding vertices.
+Two edges touching the top row have adjacent top endpoints, and any two bottom edges intersect.
+A top and bottom edge share a column; a bottom edge and the remaining rung are joined through the middle of the bottom path.
+This exhausts the possible pairs and proves $\mu^*\ge2+2+3=7$.
+The edges $01,79,(4,15),(16,17),(10,12),(3,13),(2,11)$ form a matching leaving the independent set $\{5,6,8,14\}$, so equality holds.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{agf} J. Pastorek, \href{https://arxiv.org/abs/2609.03478}{\emph{AutoGraphForge: Towards Automated Graph Theory Discovery}}, 2026.
+\href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1151}{Normalized conjecture list, line 1151}.
+\bibitem{related} S. Bahad{\i}r, \href{https://arxiv.org/abs/1907.11590}{\emph{On Total Domination and Minimum Maximal Matchings in Graphs}}, 2019.
+\end{thebibliography}
+\end{document}

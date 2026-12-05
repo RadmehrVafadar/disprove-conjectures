@@ -1,0 +1,52 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\paperhead}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{4pt}{\small #2\par}\end{center}}
+\begin{document}
+\paperhead{Equal-divisor square progressions at index 365}{A counterexample to the proposed formula for OEIS A399993}
+Let $\tau(x)$ be the number of positive divisors of $x$.
+S. Hussain defines $a(n)$ as the least middle term of a strictly increasing arithmetic progression of three positive squares, each with $6n-3$ divisors \cite{oeis}.
+He proposes $a(n)=(13m)^2$, where $m$ is the least positive integer coprime to $7\cdot13\cdot17$ satisfying $\tau(m^2)=2n-1$.
+
+\begin{theorem}
+At $n=365$, there is an admissible middle term $583440^2$, strictly less than the conjectured $652080^2$.
+\end{theorem}
+\begin{proof}
+Since $7^2+23^2=2\cdot17^2$, the following three squares are in strictly increasing arithmetic progression:
+\[
+ (7\cdot34320)^2,\qquad(17\cdot34320)^2,\qquad(23\cdot34320)^2.
+\]
+The scale $34320=2^4\cdot3\cdot5\cdot11\cdot13$ is coprime to all three prime roots.
+Each square has one prime exponent eight and five prime exponents two, hence exactly $9\cdot3^5=2187=6\cdot365-3$ divisors.
+
+To compute $m$, write $m=\prod p_i^{e_i}$.
+The divisor condition is $\prod(2e_i+1)=729=3^6$.
+Thus $e_i=(3^{r_i}-1)/2$ for positive $r_i$ with $\sum r_i=6$.
+Exchanging prime factors shows that the minimum for a given list pairs the largest exponents with the smallest allowed primes.
+These primes start $2,3,5,11,19,23$.
+An $r_i\ge4$ gives $m\ge2^{40}$.
+With largest $r_i=3$, the minimum has exponent 13 on 2 and its odd part squared has 27 divisors.
+Each positive odd integer below seven has square with at most three divisors, so $m\ge2^{13}\cdot7>50160$.
+
+In the remaining cases all $e_i$ are one or four.
+For zero, one, two or three exponents equal to four, the respective least products are
+\[
+ 144210,\qquad 50160,\qquad 71280,\qquad 810000.
+\]
+Thus the proposed scale is $m=50160$.
+The exhibited middle root is $17\cdot34320=583440<13\cdot50160=652080$.
+\end{proof}
+The conjecture had already been disproved at $n=1201$ and $n=284$ \cite{earlier}.
+The latter disproof also uses the primitive triple $(7,17,23)$.
+\begin{thebibliography}{9}
+\bibitem{oeis} S. Hussain, \href{https://oeis.org/A399993}{OEIS A399993}, conjecture and definition.
+See the \href{https://github.com/oeis/oeisdata/blob/69300b2bf22e51f574b763b527edd1b8f7a8fde7/seq/A399/A399993.seq}{dated entry}.
+\bibitem{triple} \href{https://math.stackexchange.com/questions/2382382/perfect-squares-relatively-prime-and-increasing-arithmetic-progression/2382521}{Perfect squares, relatively prime and increasing arithmetic progression}, 2017, for the previously known primitive square progression.
+\bibitem{earlier} \href{https://github.com/dumbjack/oeis-a399993-disproof/commit/7609eb4d3550fb8149704f2a62905923e0cc17a9}{Counterexample at index 1201} and \href{https://github.com/zhanfan-818/a399993-disproof/commit/5f5e84e510deaeffb7e7da772cc8d5b204e29c34}{Shi Hanghang's counterexample at index 284}, December 2, 2026.
+\end{thebibliography}
+\end{document}

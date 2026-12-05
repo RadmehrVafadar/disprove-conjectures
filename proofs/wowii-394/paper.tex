@@ -1,0 +1,51 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\paperhead}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{4pt}{\small #2\par}\end{center}}
+\begin{document}
+\paperhead{A matching bound for 2-domination fails}{Graffiti.pc conjecture 394}
+The January 2010 entry in \emph{Written on the Wall II} \cite{catalog} proposes, for every connected simple graph $G$ on more than two vertices,
+\[
+ \gamma_2(G)\leq \mu(G)+|E(G[A_2])|+|M|.
+\]
+Here $\gamma_2$ is the minimum size of a vertex set $D$ such that every vertex outside $D$ has at least two neighbors in $D$.
+The matching number $\mu$ is the maximum number of pairwise vertex-disjoint edges, $A_2$ is the set of degree-two vertices, and $M$ is the set of vertices minimizing $\alpha(G[N(v)])$.
+We use $N(v)$ for the open neighborhood and $\alpha$ for the maximum size of an independent vertex set.
+
+\begin{theorem}
+There is a connected simple graph on 16 vertices with $\gamma_2=9$, $\mu=7$, $|E(G[A_2])|=0$, and $|M|=1$.
+\end{theorem}
+\begin{proof}
+In one block, take a triangle $y_1y_2y_3$, a vertex $x$ and three new vertices $z_i$ on the paths $xz_iy_i$.
+Take two disjoint blocks, add a hub $h$ adjacent to each $y_3$, and give $h$ a leaf $p$.
+These edges make the graph simple and connected.
+
+The leaf $p$ is forced into every 2-dominating set $D$.
+Each pair $\{y_i,z_i\}$ contributes at least one member because omitting $z_i$ requires both $x$ and $y_i$.
+If exactly three vertices of a block were selected, $x$ would be absent.
+All three $z_i$ would then be selected, leaving $y_1$ with just one selected neighbor.
+Thus $|D|\geq1+2\cdot4=9$.
+The leaf and the four vertices $x,y_1,y_2,y_3$ in each block attain nine.
+
+At most one matching edge uses the hub, and each block has only seven vertices.
+The edge $hp$ and the three edges $y_i z_i$ in each block give a matching of the largest possible size, seven.
+The degree-two vertices are the six $z_i$, all pairwise nonadjacent.
+The leaf has local independence one.
+The hub sees the leaf and a nonadjacent triangle vertex.
+Each $x$ sees two nonadjacent subdivision vertices, each $y_i$ sees $z_i$ and another triangle vertex, and each $z_i$ sees the nonadjacent $x,y_i$.
+Consequently $M=\{p\}$ and the proposed inequality reads $9\leq8$.
+\end{proof}
+With $k\geq2$ blocks, the same argument gives a gap of $k-1$.
+An earlier public Lean proof used a 15-vertex graph \cite{earlier}; this construction supplies an alternative family.
+
+\begin{thebibliography}{9}
+\bibitem{earlier} vjdad4m, \href{https://github.com/vjdad4m/maths/commit/683931b0003f1aa99c4b27e70896e6e514998fb9}{\emph{Counterexample394.lean}}, November 25, 2026.
+\bibitem{catalog} E. DeLaVi\~na, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}{\emph{Written on the Wall II}}, Graffiti.pc 394, January 2010.
+See the author's \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{statement data} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json}{definitions}.
+\end{thebibliography}
+\end{document}

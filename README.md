@@ -1,0 +1,46 @@
+# Counterexample hunt
+
+This repository records finite witnesses to published conjectures, with mathematical proofs, exact replay programs, and dated searches for earlier disproofs.
+An earlier disproof removes a result from the hunt count even when the witness here is different.
+
+## Results
+
+| Conjecture | Witness | Prior-work assessment |
+| --- | --- | --- |
+| [AutoGraphForge 751f4064](proofs/autographforge-751f4064/) | On an 18-vertex cubic planar graph, a smallest maximal matching has 7 edges and a smallest total dominating set has 6 vertices. | [No prior public disproof found as of 2026-12-04](proofs/autographforge-751f4064/prior-work.md) |
+| [Graffiti.pc 394](proofs/wowii-394/) | A 16-vertex graph gives $9>8$. | [Earlier disproof](https://github.com/vjdad4m/maths/commit/683931b0003f1aa99c4b27e70896e6e514998fb9) |
+| [Graffiti.pc 392f](proofs/wowii-392f/) | A 31-vertex graph gives $17>16$. | [Earlier disproof using the same block](https://github.com/ronak14p/wowii-392e-lean/commit/6f8839ef2ac17503b1db111d92362b7d306f1a63) |
+| [AutoGraphForge 94acc505](proofs/agf-94acc505/) | A 34-vertex tree gives $27>25$. | [Already implied by a published burning bound](https://arxiv.org/abs/1511.06023) |
+| [OEIS A399993](proofs/oeis-a399993/) | At $n=365$ an admissible square progression has a smaller middle term than predicted. | [Earlier counterexample at $n=284$](https://oeis.org/history/view?seq=A399993&v=17) |
+| [OEIS A395802](proofs/oeis-a395802/) | A 23-cell shell encloses 31 cells. | [Earlier witness](https://github.com/sharonbasovich/norththehackers/commit/5d1ab5953561468ede0175476ed2f0c98ed80995) and [earlier general family](https://github.com/sharonbasovich/norththehackers/pull/13) |
+
+## Replay
+
+The Python checkers use the standard library.
+For the cubic planar graph, run the following from the repository root.
+
+```sh
+python proofs/autographforge-751f4064/verify.py
+python -m unittest discover -s proofs/autographforge-751f4064 -v
+```
+
+Each proof directory contains its original statement and sources, a readable paper in `paper.tex` and `paper.pdf`, and a Lean theorem named `counterexample` in `Proof.lean`.
+Use the release pinned in [lean-toolchain](lean-toolchain), then run the checks from the root.
+
+```sh
+python ci/check_proofs.py lean
+python ci/check_proofs.py python
+python ci/check_proofs.py paper
+```
+
+The paper check uses Tectonic when available and otherwise uses pdfLaTeX.
+The Lean check builds shared definitions, compiles each theorem with warnings treated as errors, and inspects its transitive axioms.
+The finite computations use Lean's native evaluation and verified bitvector tactics.
+
+## Verification after publication
+
+Every push starts separate Lean, Python and LaTeX jobs.
+CI checks changed proof directories, and changes to shared definitions, Lake files, the toolchain, or verification code trigger a full check.
+A new proof can be published while formalization and typesetting continue.
+The Lean job records the commit SHA and the individual directories that passed.
+The dated prior-work assessment is a separate part of each result. [Verification runs](https://github.com/RadmehrVafadar/disprove-conjectures/actions/workflows/proofs.yml)

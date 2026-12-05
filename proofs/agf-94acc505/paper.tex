@@ -1,0 +1,52 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\paperhead}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{4pt}{\small #2\par}\end{center}}
+\begin{document}
+\paperhead{A subcubic tree with total domination 19 and burning number 5}{An explicit witness for AutoGraphForge 94acc505}
+Pastorek's catalog \cite{agf} proposes $\gamma_t(T)+8\le5b(T)$ for every nontrivial subcubic tree.
+Here nontrivial means at least two vertices and subcubic means maximum degree at most three.
+The total domination number $\gamma_t$ is the least size of a set $D$ such that every vertex, including each member of $D$, has a neighbor in $D$.
+In graph burning, each round ignites one vertex while fires from earlier rounds spread one edge; $b$ is the minimum number of rounds to burn the graph.
+
+\begin{theorem}
+There is a simple tree on 34 vertices, of maximum degree three, with $\gamma_t=19$ and $b=5$.
+\end{theorem}
+\begin{proof}
+Start with a root with three children.
+Vertices at depths one and two each have two children, and each depth-three vertex has one leaf child.
+The levels contain $1,3,6,12,12$ vertices.
+Every nonroot vertex has a unique parent and reaches the root.
+The degrees at depths zero through four are $3,3,3,2,1$, respectively.
+
+All 12 leaves force their depth-three parents into $D$.
+For each of the six depth-two vertices, pick a depth-three child.
+To dominate this child, $D$ must also meet the pair consisting of its parent and its leaf child.
+These six pairs are disjoint from one another and from the 12 forced vertices.
+The root also requires a depth-one neighbor in $D$.
+This yields $|D|\ge19$.
+Conversely, all vertices at depths two and three together with one depth-one vertex totally dominate the tree.
+
+Igniting the root first reaches every vertex by round five.
+In four rounds the fires have radii $3,2,1,0$.
+From the branching levels, balls of these radii can reach at most $4,2,1,1$ leaves respectively, giving only eight of the twelve leaves.
+Thus five rounds are necessary.
+It follows that $\gamma_t+8=27>25\ge5b$.
+\end{proof}
+\paragraph{Relation to prior work.}
+Bessy et al.\ give a universal burning bound of order $\sqrt n$ for connected graphs \cite{burn}.
+Any total dominating set in a subcubic graph has at least $n/3$ vertices by counting the vertices in its open neighborhoods.
+Together these prior results already contradict the conjecture on sufficiently large subcubic trees.
+The 34-vertex construction gives a small explicit witness to that consequence.
+
+\begin{thebibliography}{9}
+\bibitem{agf} J. Pastorek, \href{https://arxiv.org/abs/2609.03478}{\emph{AutoGraphForge: Towards Automated Graph Theory Discovery}}, 2026.
+\href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1990}{Catalog entry}.
+\bibitem{burn} S. Bessy, A. Bonato, J. Janssen and D. Rautenbach, \href{https://arxiv.org/abs/1511.06023}{\emph{Bounds on the Burning Number}}, 2015 preprint, revised 2016.
+\end{thebibliography}
+\end{document}

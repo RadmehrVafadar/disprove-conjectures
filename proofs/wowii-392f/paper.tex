@@ -1,0 +1,59 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\paperhead}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{4pt}{\small #2\par}\end{center}}
+\begin{document}
+\paperhead{A degree-neighborhood bound for 2-domination fails}{Graffiti.pc conjecture 392f}
+Let $A$ and $A_2$ be the sets of minimum-degree and degree-two vertices of a graph $G$, respectively.
+For a set $S$, let $N(S)$ be the union of its vertices' open neighborhoods.
+Write $\mu$ for the largest number of vertex-disjoint edges and $\gamma_2$ for the minimum size of a set $D$ such that every vertex outside $D$ has two neighbors in $D$.
+For connected simple graphs on more than two vertices, Graffiti.pc proposed \cite{catalog}
+\[
+ \gamma_2(G)\leq\mu(G)+\mu(G[N(A_2)])+
+ \big|\{v:|N(v)\cap N(A)|=1\}\big|.
+\]
+
+\begin{theorem}
+There is a 31-vertex graph satisfying the hypotheses for which the left side is 17 and the right side is 16.
+\end{theorem}
+\begin{proof}
+Start with a $K_{3,3}$ with parts $\{a,c_1,c_2\}$ and $\{b,d_1,d_2\}$.
+Replace $ab$ by $a,u,w,v,b$, a path of four edges.
+Take three disjoint copies of this block.
+Add vertices $s,t$, both adjacent to $w$ in every copy, and give $s$ and $t$ one leaf apiece.
+This is a connected simple graph on $3\cdot9+4=31$ vertices.
+
+Only $w$ can be dominated from outside its block.
+Suppose at most four vertices of a block lie in $D$.
+If neither $u$ nor $v$ is selected, their degree forces $a,w,b$ into $D$.
+There is room for at most one of $c_1,c_2,d_1,d_2$, leaving another vertex on the same side with just one selected neighbor.
+If exactly one of $u,v$ is selected, take it to be $u$ by symmetry.
+Then $w,b$ are forced, and at most one vertex of $\{a,c_1,c_2\}$ can be selected.
+An unselected $d_i$ has too few selected neighbors.
+If both $u,v$ are selected, at most two vertices of the original $K_{3,3}$ are selected.
+If both parts contain at most one, an unselected $c_i$ has at most one selected neighbor.
+Otherwise suppose both selected vertices are on the $a$ side.
+Both $c_i$ must then be selected, leaving $a$ with only $u$.
+These cases show that five vertices are needed per block.
+Both leaves are forced.
+Selecting them and $w,a,b,c_1,d_1$ in each block attains $17$.
+
+A matching uses at most four internal edges per block and at most two further edges through $s,t$.
+Matching the hubs to their leaves and using $au,bv,c_1d_1,c_2d_2$ per block attains $14$.
+The degree-two vertices are $u,v$ in each block; their neighbors $a,w,b$ form an independent set over all blocks.
+Finally $N(A)=\{s,t\}$, so each $w$ has two neighbors there and only the leaves have exactly one.
+The proposed upper bound is therefore $14+0+2=16$.
+\end{proof}
+Patel's earlier 40-vertex disproof already used the same subdivided $K_{3,3}$ block \cite{patel}.
+The construction here gives a smaller witness.
+\begin{thebibliography}{9}
+\bibitem{patel} R. Patel, \href{https://github.com/ronak14p/wowii-392e-lean/blob/6f8839ef2ac17503b1db111d92362b7d306f1a63/paper.pdf}{Manuscript refuting Graffiti.pc 392e and 392f}, November 2026.
+\bibitem{catalog} E. DeLaVi\~na, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}{\emph{Written on the Wall II}}, Graffiti.pc 392f, January 2010.
+See the \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{original statement}.
+\end{thebibliography}
+\end{document}

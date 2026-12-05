@@ -62,5 +62,6 @@ Later that day, Shi Hanghang published the roots $17{,}160(7,17,23)$ at $n=284$.
 All three squares have 1,701 divisors and the middle root is $291{,}720$, below the predicted $308{,}880$.
 The same primitive triple appears in the $n=365$ witness above. [Dated manuscript and verification code](https://github.com/zhanfan-818/a399993-disproof/commit/5f5e84e510deaeffb7e7da772cc8d5b204e29c34)
 
-The repeat search found both publications through GitHub's public commit and repository indexes.
-The OEIS entry's December 1 revision records tests through $n=50$. [OEIS revision history](https://oeis.org/history?seq=A399993)
+Joe Bos recorded the $n=284$ counterexample in OEIS revision 17 on December 2, 2026.
+Shi Hanghang added the infinite family and its preprint to the public revision history on December 3.
+The repeat search found these entries in the OEIS edit history and found both repositories through GitHub's public indexes. [Joe Bos's revision](https://oeis.org/history/view?seq=A399993&v=17) · [Shi Hanghang's revision](https://oeis.org/history/view?seq=A399993&v=21) · [Zenodo preprint](https://doi.org/10.5281/zenodo.24751971)

@@ -1,0 +1,52 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\paperhead}[2]{\begin{center}{\Large\bfseries #1\par}\vspace{4pt}{\small #2\par}\end{center}}
+\begin{document}
+\paperhead{A connected shell of 23 tiles encloses 31 tiles}{A counterexample in the trihexagonal tiling}
+Use edge adjacency on the trihexagonal tiling.
+A hole $H$ is a finite, nonempty connected set of tiles.
+An enclosing shell $S$ is connected, disjoint from $H$, contains the neighbors of $H$ outside $H$, and leaves the exterior of $H\cup S$ connected.
+Peter Exley conjectured that the largest hole enclosed by a shell of $s$ tiles has $\lfloor(s^2+6)/18\rfloor$ tiles for the proposed attainable sizes, including odd $s\ge15$ \cite{oeis}.
+The construction and general family below reproduce publicly available disproofs \cite{earlier}.
+
+\begin{theorem}
+For every integer $r\ge1$, a shell of $12r-1$ tiles encloses a hole of $9r^2-3r+1$ tiles.
+In particular a shell of size 23 encloses 31 tiles, exceeding the conjectured maximum of 29.
+\end{theorem}
+\begin{proof}
+Represent the tiling by the triangular lattice.
+A lattice vertex represents a hexagonal tile and an elementary triangular face represents a triangular tile.
+Incidence of a vertex with a face is precisely edge adjacency of the two corresponding tiles.
+
+Draw a regular hexagon of side $r$ lattice edges.
+Take the faces inside it and the strictly interior lattice vertices for $H$.
+For $S$ take the $6r$ boundary vertices and the exterior face on each boundary edge except one.
+Every interior face touches an interior vertex, since the boundary vertices induce a cycle without a triangular face.
+Adjacent interior vertices share an interior face, and the interior vertices are connected.
+Thus $H$ is connected.
+Its outside neighbors are all boundary vertices.
+The selected exterior faces join the boundary vertices in a path, giving a connected disjoint shell.
+
+The vertices strictly outside the hexagon lie on connected, successively adjacent lattice rings.
+Each selected exterior face meets just one exterior vertex, so adjacent exterior vertices can be joined through an unoccupied face.
+Every remaining exterior face touches an exterior vertex.
+Hence the whole exterior is connected.
+
+Six triangles of side $r$ partition the hexagon, giving $6r^2$ elementary faces.
+The strictly interior vertices number $1+6(1+\cdots+(r-1))=3r(r-1)+1$.
+This proves the stated counts.
+At $r=2$ they give $31>\lfloor(23^2+6)/18\rfloor=29$.
+The subsequence has $|S|/\sqrt{|H|}\to4$, which also excludes the proposed leading constant $\sqrt{18}$ for minimum shell size.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{oeis} P. Exley, \href{https://oeis.org/A395802}{OEIS A395802}, June 2026.
+See the \href{https://github.com/oeis/oeisdata/blob/69300b2bf22e51f574b763b527edd1b8f7a8fde7/seq/A395/A395802.seq}{dated statement and definitions}.
+\bibitem{earlier} Triviality, \href{https://github.com/sharonbasovich/norththehackers/commit/5d1ab5953561468ede0175476ed2f0c98ed80995}{31-cell witness}, September 20, 2026, and \href{https://github.com/sharonbasovich/norththehackers/pull/13}{general hexagonal family}, November 29, 2026.
+\end{thebibliography}
+\end{document}

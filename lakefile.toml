@@ -1,0 +1,7 @@
+name = "counterexamples"
+version = "0.1.0"
+defaultTargets = ["Hunt"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Hunt"
