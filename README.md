@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [KHOOS, MSE 4862581 and Singapore Further Mathematics 2023](proofs/mse-4862581/) | A certified nonconstant positive seven-cycle makes both parity subsequences diverge. | [No prior public disproof found as of 2026-12-05](proofs/mse-4862581/README.md#prior-work-search) |
 | [Hafidh and Baskoro, regular palms](proofs/hafidh-baskoro-regular-palms/) | One family of four-edge arms refutes the proposed leading coefficient for both the locating chromatic number and the partition dimension. | [No prior public disproof found as of 2026-12-05](proofs/hafidh-baskoro-regular-palms/PRIOR_WORK.md) |
 | [Alcón et al., Conjecture 3](proofs/alcon-et-al-mycielski-conjecture-3/) | A seven-vertex graph and its fifteen-vertex Mycielskian both have neighbor-locating chromatic number five. The conjecture predicts six for the Mycielskian. | [No prior public disproof found as of 2026-12-05](proofs/alcon-et-al-mycielski-conjecture-3/PRIOR_WORK.md) |
 | [Ewan Delanoy, MSE 1899162](proofs/mse-1899162/) | At index 183 of the reciprocal recurrence, the interior input $5/4$ gives a smaller value than either endpoint of $[7/6,3/2]$. | [No prior public disproof found as of 2026-12-05](proofs/mse-1899162/README.md#prior-work-search) |

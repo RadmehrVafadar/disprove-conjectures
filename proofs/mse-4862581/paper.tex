@@ -1,0 +1,73 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries A seven-cycle in the Singapore recurrence}\\[5pt]
+December 5, 2026
+\end{center}
+
+The 2023 Singapore H2 Further Mathematics examination~\cite{exam} gives as a premise, and KHOOS~\cite{mse} later conjectured, that the odd and even subsequences converge for all positive starting values in
+\[
+ u_{n+2}=\frac{u_{n+1}}{u_n}+\left(\frac{u_n}{u_{n+1}}\right)^2
+ \qquad(n\ge1).
+\]
+
+\textbf{Theorem.}
+There is a positive solution of least period seven.
+Let $r=10^{-6}$ and take the rational centers in cyclic order
+\begin{align*}
+ (c_0,c_1,c_2,c_3)&=(37.033801557,\ 2.377270228,\ 242.747265808,\ 102.111863821),\\
+ (c_4,c_5,c_6)&=(6.072054055,\ 282.860599950,\ 46.584466392).
+\end{align*}
+The seven values are uniquely determined by the cyclic recurrence and $|x_i/c_i-1|\le r$.
+
+\textit{Proof.}
+Write $x_i=c_i y_i$ with $y_i=1+t_i$, and use subscripts modulo seven.
+Set $A_i=c_{i+1}/(c_i c_{i+2})$ and $B_i=(c_i/c_{i+1})^2/c_{i+2}$.
+On the cube $\|t\|_\infty\le r$, all $x_i>0$.
+Clearing denominators makes the seven recurrence equations equivalent to $P(t)=0$, where
+\[
+ P_i(t)=y_i y_{i+1}^2 y_{i+2}-A_i y_{i+1}^3-B_i y_i^3.
+\]
+Put $J=DP(0)$.
+In row $i$ its only nonzero entries, in columns $i,i+1,i+2$, are $1-3B_i,\ 2-3A_i,\ 1$.
+Exact rational elimination gives these upper bounds for the absolute row sums of its inverse.
+\[
+\begin{array}{c|rrrrrrr}
+i&0&1&2&3&4&5&6\\ \hline
+\sum_j |(J^{-1})_{ij}|\ <&47&11&73&62&22&80&57
+\end{array}
+\]
+By direct substitution $\max_i|1-A_i-B_i|<2\cdot10^{-10}$.
+For a product of $d$ factors $1+t_j$, the sum of the absolute second partial derivatives on the cube is at most $d(d-1)(1+r)^{d-2}$, by differentiating ordered pairs of factors.
+This sum for $P_i$ is at most
+\[
+12(1+r)^2+6(A_i+B_i)(1+r)<19.
+\]
+Integration on a segment from $0$ gives $\|DP(t)-J\|_\infty\le19r$, with the induced matrix norm.
+Thus $N(t)=t-J^{-1}P(t)$ is Lipschitz on the cube with constant at most $80\cdot19r<0.002$.
+Moreover
+\[
+ \|N(t)\|_\infty\le \|J^{-1}\|_\infty\|P(0)\|_\infty+0.002r
+        <80(2\cdot10^{-10})+0.002r<r.
+\]
+The contraction mapping theorem gives a unique fixed point, hence a unique zero of $P$ in the cube.
+The resulting orbit for $u_1=x_0,\ u_2=x_1$ has period seven.
+The disjoint coordinate intervals for $x_0,x_1$ exclude a constant orbit, so its least period is seven.
+Stepping by two visits every position, so neither parity subsequence converges.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{exam}
+Singapore H2 Further Mathematics, 2023, Paper 1, question 2(b).
+\href{https://grail.moe/library/26840/2023-a-level-h2-fm-solutions}{Question and worked solution}.
+\bibitem{mse}
+KHOOS, \href{https://math.stackexchange.com/q/4862581}{Prove that odd and even subsequences are convergent}, Mathematics Stack Exchange, February 14, 2024.
+\end{thebibliography}
+\end{document}
