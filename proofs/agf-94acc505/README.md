@@ -1,5 +1,9 @@
 # Counterexample to AutoGraphForge 94acc505
 
+**Withdrawn from the open-conjecture count on 2026-12-04.**
+This 34-vertex certificate remains available for audit and formal verification.
+The proposed inequality already fails as a consequence of published bounds that predate AutoGraphForge.
+
 Ján Pastorek's AutoGraphForge proposes that every nontrivial subcubic tree $T$ satisfies $\gamma_t(T)+8\le 5b(T)$.
 Here nontrivial means at least two vertices, subcubic means maximum degree at most three, $\gamma_t$ is the total domination number, and $b$ is the burning number.
 The source writes the inequality as $\gamma_t(T)/5+8/5\le b(T)$. [Published conjecture, normalized line 1990](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L1990) · [Pastorek's paper](https://arxiv.org/abs/2609.03478)
@@ -40,7 +44,13 @@ The controls include the four-vertex path, which attains equality, and graphs vi
 
 ## Prior-work check
 
-No prior public disproof found as of **2026-12-04**.
+Bessy, Bonato, Janssen and Rautenbach proved $b(G)\le\sqrt{12n/7}+3$ for every connected graph on $n$ vertices.
+On every subcubic graph each selected vertex can totally dominate at most three vertices, so $\gamma_t(G)\ge\lceil n/3\rceil$.
+Consequently $\gamma_t(G)+8>5b(G)$ on every sufficiently large subcubic tree.
+For example, at $n=900$ the same bounds give $\gamma_t+8\ge308$ and $b<43$, hence $5b\le210$.
+The archived finite witness gives a smaller explicit example of this prior mathematical consequence. [Bessy, Bonato, Janssen and Rautenbach, *Bounds on the Burning Number* (2015 preprint, revised 2016)](https://arxiv.org/abs/1511.06023)
+
+The 2026-12-04 search had found no earlier report identifying this exact released row.
 Searches used the identifier `94acc505`, normalized line 1990 and raw line 2055, Pastorek's name, the equivalent inequality $\gamma_t\le5b-8$, and terms including subcubic tree, radius four, subdivided terminal edges and 34 vertices.
 The author's refutation list contained 1,413 records and the public independent screen contained 1,081 refutations.
 Checking their distinct labeled witness graphs against this inequality found no violation among the 10 qualifying trees in the author's list or the 37 in the independent screen, including its original and reduced witnesses. [Author's refutations](https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/cegis_refuted.json) · [Independent screen and results](https://github.com/aarushbathula/graph-refutations/blob/HEAD/RESULTS.md)
