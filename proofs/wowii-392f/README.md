@@ -1,5 +1,10 @@
 # A 31-vertex counterexample to Graffiti.pc conjecture 392f
 
+**Withdrawn from the open-conjecture count.**
+Ronak Patel publicly refuted both 392e and 392f on November 28, 2026.
+Patel's 40-vertex graph already uses the nine-vertex subdivided $K_{3,3}$ block that contributes five to 2-domination and four internal matching edges.
+The 31-vertex graph below is a smaller witness to the previously disproved inequality. [Patel's original commit and manuscript](https://github.com/ronak14p/wowii-392e-lean/commit/6f8839ef2ac17503b1db111d92362b7d306f1a63)
+
 The 2-domination number of the graph below is **17**.
 The proposed upper bound is **16**.
 
@@ -79,7 +84,7 @@ The tests check this equivalence by direct subset enumeration on all four-vertex
 
 ## Prior-work check
 
-No prior public disproof of **392f** found as of **2026-12-04**.
+The original December 4 search missed the 392f result in Patel's repository, which is named for 392e. [Patel's proof](https://github.com/ronak14p/wowii-392e-lean/blob/6f8839ef2ac17503b1db111d92362b7d306f1a63/paper.pdf)
 The author's catalog lists 392f as open and records earlier counterexamples for the separate variants 392c and 392e. [Author's status comments](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/comments.json)
 An October search reports that 392f survives all connected graphs of orders four through nine, and a December 4 formalization proposal states the same inequality. [Search notes](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/verify/wip/notes_wow2_2domination_block_2026-10-16.md) · [Formalization proposal](https://github.com/google-deepmind/formal-conjectures/pull/9281)
 Searches included the identifier, the matching bound on degree-two neighborhoods, the minimum-degree neighbor count, and the construction from a subdivided edge of $K_{3,3}$. [Original work on the series](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf)
