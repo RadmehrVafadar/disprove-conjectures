@@ -1,0 +1,60 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two-rainbow domination exceeds the matching number\par}
+\vspace{4pt}{\small A cubic planar counterexample to AutoGraphForge f1c51f7c}
+\end{center}
+
+Pastorek's catalog \cite{agf} asks whether $\gamma_{r2}(G)\le\nu(G)$ for every nontrivial cubic planar graph.
+A matching is a set of pairwise vertex-disjoint edges, and $\nu(G)$ is its maximum size.
+A two-rainbow labeling assigns to each vertex a subset of $\{R,B\}$ so that each unlabeled vertex sees both colors among its neighbors \cite{rainbow}.
+Its weight is the total number of color occurrences.
+The minimum weight is $\gamma_{r2}(G)$.
+The catalog's implementation also requires at most one color per vertex.
+
+\begin{theorem}
+There is a simple connected cubic planar graph on 20 vertices with matching number 9 and minimum two-rainbow weight 10 under either coloring convention.
+\end{theorem}
+\begin{proof}
+Start with one tetrahedron and two triangular prisms.
+Subdivide an edge in the tetrahedron and a rung in each prism, then connect the three subdivision vertices to a new vertex $h$.
+Adding these three bridges to the planar branches preserves planarity and gives every vertex degree three.
+The order is $1+5+7+7=20$.
+
+Removing $h$ leaves three odd components.
+A matching uses at most one bridge, so at least two vertices are unmatched and $\nu(G)\le9$.
+To attain nine, match $h$ to the subdivision vertex of one prism.
+Cover its six original vertices with one intact rung and the two triangle edges opposite it.
+In the other prism, use its two intact rungs and match the subdivision vertex to one endpoint of the subdivided rung.
+The tetrahedral branch supplies two disjoint edges among its four original vertices.
+
+The tetrahedral branch requires at least two occurrences because an unlabeled original vertex must see both colors inside the branch.
+Write the two triangles in a prism as $abc$ and $a'b'c'$, and let $x$ subdivide $aa'$.
+If there were at most three occurrences in this branch, at least three original vertices would be unlabeled.
+Both colors would occur inside the branch, one just once, at a vertex $p$.
+Every unlabeled original vertex must neighbor $p$, so $p$ needs three original neighbors.
+This rules out $x,a,a'$, and symmetry lets us take $p=b$.
+The original vertices outside its neighborhood, namely $b,a',c'$, must all carry a color.
+This uses all three occurrences, leaving $a$ with just one colored neighbor, $b$, carrying just one color.
+This contradiction gives a lower bound of $2+4+4=10$ across the three branches.
+
+For equality, color the original endpoints of the subdivided tetrahedral edge differently.
+In the first prism label $(a,b,c',x)$ with $(B,R,B,R)$, and in the second use $(B,B,R,B)$.
+All other vertices are unlabeled.
+Within each branch every unlabeled vertex sees both colors, and $h$ sees the two differently colored prism subdivision vertices.
+This singleton labeling has weight ten.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{agf} J. Pastorek, \href{https://arxiv.org/abs/2609.03478}{\emph{AutoGraphForge: Towards Automated Graph Theory Discovery}}, 2026.
+\href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt#L887}{Normalized conjecture list, line 887}.
+\bibitem{rainbow} B. Bre\v{s}ar, M. A. Henning and D. F. Rall, \href{https://doi.org/10.11650/twjm/1500602498}{Rainbow domination in graphs}, \emph{Taiwanese J. Math.} 12 (2008), 213--225.
+\end{thebibliography}
+\end{document}
