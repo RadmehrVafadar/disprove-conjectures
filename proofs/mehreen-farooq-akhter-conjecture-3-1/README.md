@@ -49,6 +49,7 @@ The lower bound of three in Lemma 3.1 of the source gives equality.
 ## Replay
 
 From the repository root, use Python 3.10 or later.
+The [Lean proof](Proof.lean) checks the Figure 3 edge rules and certifies each distance using walks in the graph. [Paper](paper.pdf) · [LaTeX source](paper.tex)
 
 ```sh
 python proofs/mehreen-farooq-akhter-conjecture-3-1/check.py
