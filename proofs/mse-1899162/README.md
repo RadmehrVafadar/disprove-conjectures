@@ -52,6 +52,7 @@ Other tests cover the increasing function $f_2$, the decreasing function $f_3$, 
 
 ## Prior-work search
 
+The [Lean proof](Proof.lean) propagates rational enclosures and transfers the strict comparisons to the real recurrence.
 The [one-page paper](paper.pdf) gives the recurrence and the integer enclosures. [LaTeX source](paper.tex)
 
 **No prior public disproof found as of December 5, 2026.**
