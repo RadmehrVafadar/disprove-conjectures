@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Double Roman domination on a ring of three prisms\par}
+\vspace{3pt}
+{\small A counterexample to AutoGraphForge 6888743e}
+\end{center}
+
+Pastorek's catalog \cite{agf} proposes $3\gamma_{dR}(G)\le7\alpha(G)+5$ for every nontrivial connected cubic graph.
+Here $\alpha(G)$ is the largest size of an independent vertex set.
+A double Roman labeling assigns each vertex $0,1,2$, or $3$.
+A zero needs a neighbor labeled three or two neighbors labeled two, and a one needs a neighbor labeled at least two.
+The least total weight is $\gamma_{dR}(G)$ \cite{dr}.
+
+\begin{theorem}
+There is a simple connected cubic graph on 18 vertices with $\alpha=6$ and $\gamma_{dR}=16$, giving $48>47$.
+\end{theorem}
+\begin{proof}
+Use three blocks indexed cyclically by $i=0,1,2$.
+In each block take two triangles $a_i b_i c_i$ and $d_i e_i f_i$, join $b_i e_i$ and $c_i f_i$, and join $d_i$ to $a_{i+1}$.
+Each block is a triangular prism with one rung deleted.
+Its two terminals $a_i,d_i$ each gain one external edge, so the graph is simple, connected and cubic.
+The six triangles cover the graph, and choosing $b_i,f_i$ for every $i$ attains the upper bound of six independent vertices.
+
+We may take a minimum labeling with no ones.
+A one next to a three can be lowered to zero.
+Otherwise promote one of its neighboring twos to three and lower the one to zero.
+These moves preserve feasibility and never increase weight.
+
+In one block let $w$ be its weight, $q$ the number of positive terminals and $r$ the number of zero terminals needing outside help.
+Put $d=q-r$.
+Each such zero needs a distinct positive external terminal, so $\sum d\ge0$ over the ring.
+The four nonterminals form a square, and the two terminals see disjoint consecutive pairs on it.
+One positive cannot cover all four nonterminals, so $w\ge4$.
+
+At weight four there are two twos.
+If one lay at a terminal, the two opposite nonterminals could see at most one positive each unless themselves positive, and only one other positive is available.
+The twos must therefore be opposite on the square to protect its two zeros.
+Both terminals need help, giving $d=-2$.
+
+At weight five there is one three and one two.
+All four nonterminals must lie in the closed neighborhood of the three or be the two.
+Thus the three lies on the square and the two opposite it.
+Exactly one terminal needs help, giving $d=-1$.
+
+At weight six or more, $d\le2$ because there are only two terminals.
+It follows that $2w\ge10+d$, with equality possible only for $(w,d)=(4,-2)$ or $(6,2)$.
+Total weight 15 would force equality in all three blocks and $\sum d=0$, impossible for three numbers in $\{-2,2\}$.
+This proves the lower bound of 16.
+For equality label $a_0,d_0,a_1,d_1$ with three and $b_2,f_2$ with two.
+All remaining vertices receive zero.
+In block 2 the zeros on the square see both twos, and each terminal has an external three.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{agf} J. Pastorek, \href{https://github.com/JanPastorek/AutoGraphForge/blob/4d1a8afc99447cacd2328cca20e47b6493e8dbc5/results/survivors_by_touch_normalised.txt\#L2588}{AutoGraphForge, normalized survivor row 2588}, identifier 6888743e (2026).
+\bibitem{dr} R. A. Beeler, T. W. Haynes and S. T. Hedetniemi, \href{https://doi.org/10.1016/j.dam.2016.03.017}{Double Roman domination}, \emph{Discrete Appl. Math.} 211 (2016), 23--29.
+\end{thebibliography}
+\end{document}

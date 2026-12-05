@@ -48,6 +48,10 @@ Equality would require three numbers from $\{-2,2\}$ to sum to zero, which is im
 Weight 16 is attained by labeling vertices $0,3,6,9$ with three and $13,17$ with two, leaving every other vertex zero.
 This proves the claimed violation.
 
+The [paper](paper.pdf) gives the block argument in one page. [LaTeX source](paper.tex)
+The [Lean proof](Proof.lean) models all four vertex labels, checks the 4,096 labelings of a block, and proves the lower bound by summing the constraints on the three blocks.
+It also verifies an independent set of size six and a labeling of weight sixteen.
+
 ## Replay
 
 Run these commands from the repository root with Python 3.10 or later.
