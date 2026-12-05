@@ -24,3 +24,17 @@ The final prepublication check also covered two weaker catalog rows, `f1274ae7` 
 GitHub searches for those identifiers, the alternative row numbers, and the two invariant names returned unrelated SHA prefixes and a dependency pull request.
 An earlier 22-vertex hub construction uses three subdivisions of $K_{3,3}$ and is nonplanar.
 The papers on regular graphs and generalized Petersen graphs cover other numbers of colors or graph families, and the known functigraph results concern graphs formed from two copies of a base graph. [Earlier hub construction](https://github.com/vjdad4m/maths/tree/ae9176f33ce495d45ce12312c7a3d6e54163d239/autographforge-cubic-odd-blocks) · [Regular graphs](https://arxiv.org/abs/1907.08430) · [Generalized Petersen graphs](https://arxiv.org/abs/2403.07538) · [Functigraphs](https://www.opuscula.agh.edu.pl/vol40/5/art/opuscula_math_4034.pdf)
+
+## Expanded archive check on December 4, 2026
+
+After finding a prior disproof of a different cubic inequality indexed solely by its row number, we repeated the check for this result.
+The complete public snapshot of Adam Vajda's repository contained 19,070 paths.
+We searched file names, Lean sources, research notes, data and scripts for the three rainbow identifiers, the raw and normalized row numbers, their header offsets, intervals containing those numbers, both invariants and the prism construction.
+The 53 files mentioning two-rainbow domination included a 24-vertex lower-bound example containing an induced $K_{3,3}$, and a 22-vertex graph for a triameter inequality with a feasible two-color labeling of weight 10.
+The earlier bridgeless 18-vertex graph for row 1151 admits a singleton labeling of weight at most its matching number 9.
+The three-rainbow graph from row 791 is nonplanar. [Full snapshot](https://github.com/vjdad4m/maths/tree/ae9176f33ce495d45ce12312c7a3d6e54163d239) · [Rainbow bounds by order](https://github.com/vjdad4m/maths/blob/ae9176f33ce495d45ce12312c7a3d6e54163d239/autographforge-matching-min-degree/README-order-and-outer.md) · [Triameter example](https://github.com/vjdad4m/maths/tree/ae9176f33ce495d45ce12312c7a3d6e54163d239/autographforge-1782-1783) · [Row 1151](https://github.com/vjdad4m/maths/tree/ae9176f33ce495d45ce12312c7a3d6e54163d239/autographforge-1151) · [Row 791](https://github.com/vjdad4m/maths/tree/ae9176f33ce495d45ce12312c7a3d6e54163d239/autographforge-791)
+
+We also searched a local index of 150,703 public archive records from 30 snapshots, including 34,043 files with indexed contents.
+Fourteen additional repositories came from a live GitHub search across names, descriptions and READMEs for AutoGraphForge.
+Two large repository listings in the wider index were truncated upstream.
+These searches found no earlier public disproof. [Repository search](https://api.github.com/search/repositories?q=AutoGraphForge+in%3Aname%2Cdescription%2Creadme) · [Vexpaer archive](https://github.com/vexpaer/justsomepaper/tree/55453560e778c6568960acef784556c84131bf48) · [ProofRush archive](https://github.com/yoshi0703/ProofRush/tree/641ea49218eeb0ec865b9b8519f0a0d129d40c2a)
