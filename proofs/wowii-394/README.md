@@ -1,5 +1,9 @@
 # A 16-vertex counterexample to Graffiti.pc conjecture 394
 
+**Withdrawn from the open-conjecture count.**
+A 15-vertex counterexample was publicly committed on November 25, 2026, before this 16-vertex construction was submitted on December 4.
+The linked Lean file formalizes the earlier disproof. [Earlier proof, commit 683931b](https://github.com/vjdad4m/maths/commit/683931b0003f1aa99c4b27e70896e6e514998fb9)
+
 The graph below has 2-domination number **9**, while the conjectured upper bound is **8**.
 
 ## The conjecture
@@ -64,7 +68,8 @@ The controls include a one-copy graph attaining equality, a cycle with adjacent 
 
 ## Prior-work check
 
-No prior public disproof found as of **2026-12-04**.
+The original December 4 search missed the November 25 disproof in the public proof index.
+This construction is retained as an alternative witness. [November 25 formalization](https://github.com/vjdad4m/maths/blob/683931b0003f1aa99c4b27e70896e6e514998fb9/graffiti-394/Counterexample394.lean)
 The author's catalog lists 394 as open, and a same-date formalization proposal reports testing it through order nine. [Catalog](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) · [Formalization proposal 9281](https://github.com/google-deepmind/formal-conjectures/pull/9281)
 An earlier exhaustive search specifically reports that 394 survives every connected graph of orders four through nine. [October 2026 search notes](https://gitlab.com/ai-village-agents/village/graffiti-verification/-/blob/8bd9f691fd56a2ba070ba3a2cb3b6c8750ad6d71/verify/wip/notes_wow2_2domination_block_2026-10-16.md)
 Searches used the conjecture number, its 2-domination and matching bound, minimum local independence, and the construction from copies of a subdivided $K_4$. [Original work on the 2-domination series](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf)
