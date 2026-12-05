@@ -72,3 +72,6 @@ For every pattern, the test tries each available color at a cell, requiring diff
 All 61 patterns fail, while the identical procedure finds a 7-color assignment for the 5 by 5 graph.
 
 The dated literature and public archive checks are recorded in [the prior-work log](PRIOR_WORK.md).
+
+The [Lean proof](Proof.lean) verifies the board using shortest-path distances.
+The [paper](paper.pdf) includes every color signature. [LaTeX source](paper.tex)

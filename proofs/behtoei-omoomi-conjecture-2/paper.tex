@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Seven colors locate the five-by-five rook graph}\\[5pt]
+December 5, 2026
+\end{center}
+
+For a connected graph $G$, let $C_0,\ldots,C_{q-1}$ be the nonempty color
+classes of a proper coloring.
+The \emph{code} of a vertex $v$ has coordinates
+$d(v,C_a)=\min_{w\in C_a}d(v,w)$, using shortest-path distance.
+The coloring is \emph{locating} if all vertices have different codes.
+The smallest possible $q$ is the locating chromatic number $\chi_L(G)$.
+Behtoei and Omoomi~\cite{bo} conjectured that
+\[
+ \chi_L(K_m\mathbin{\square}K_n)=n+3
+ \quad\text{whenever}\quad \lceil(n+3)/2\rceil<m\le n.
+\]
+
+\textbf{Theorem.}
+The graph $K_5\mathbin{\square}K_5$ admits a locating coloring with seven colors.
+
+\textit{Proof.}
+Let each cell of a $5\times5$ board be a vertex, joining two distinct cells in
+a common row or column.
+This is the Cartesian product of two complete graphs.
+It is connected, since a pair in different rows and columns has a common neighbor
+at a cross-corner.
+The following entries give vertex colors.
+\[
+\begin{array}{ccccc}
+0&1&2&3&4\\
+1&3&4&0&6\\
+2&0&1&6&5\\
+3&6&0&5&1\\
+5&2&6&4&0
+\end{array}
+\]
+All seven colors occur, and every row and column has distinct entries.
+The code of each cell has distance zero at its own color and distance two
+at precisely the colors absent from both its row and its column.
+All its other entries equal one.
+For each cell color the table lists these sets of absent colors in row-major order.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+\mbox{color}&\mbox{sets of absent colors}&\mbox{color}&\mbox{sets of absent colors}\\\hline
+0&\{6\},\{2\},\{4\},\varnothing,\{3\}&4&\varnothing,\{5\},\{1\}\\
+1&\{5\},\varnothing,\{3\},\{2\}&5&\{3\},\{2\},\varnothing\\
+2&\{5\},\{4\},\varnothing&6&\{2\},\varnothing,\{4\},\{3\}\\
+3&\varnothing,\{5\},\{4\}&&
+\end{array}
+\]
+Different cell colors give different zero coordinates.
+For a fixed color the displayed sets are pairwise distinct, so the coloring locates every vertex.
+Here $\lceil(5+3)/2\rceil=4<5$ and $\chi_L(K_5\mathbin{\square}K_5)\le7<8$. \hfill$\square$
+
+Equivalently, the cells represent the edges of $K_{5,5}$, with their distances
+measured in its line graph.
+The coloring also contradicts the value nine asserted for that instance in
+Theorem 2 of Sabeghi et al.~\cite{edge}.
+
+\begin{thebibliography}{2}\setlength{\itemsep}{0pt}
+\bibitem{bo} A. Behtoei and B. Omoomi,
+\href{https://arxiv.org/abs/1106.3453}{On the locating chromatic number of the Cartesian product of graphs},
+\emph{Ars Combin.} \textbf{126} (2016), 221--235, Conjecture 2.
+\bibitem{edge} N. Sabeghi et al.,
+\href{https://doi.org/10.1155/ijmm/8290780}{Resolving edge colorings: exact results and a tabu search heuristic},
+\emph{Int. J. Math. Math. Sci.} (2026), Art. 8290780.
+\end{thebibliography}
+\end{document}
