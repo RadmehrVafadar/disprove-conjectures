@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [AutoGraphForge 6888743e](proofs/autographforge-6888743e/) | Three triangular prisms joined in a ring give a connected cubic graph with double Roman domination number 16 and independence number 6, so $48>47$. | [No prior public disproof found as of 2026-12-05](proofs/autographforge-6888743e/prior-work.md) |
 | [Racunity, MSE 5097514](proofs/mse-5097514/) | A bipartite graph with parts of sizes 25 and 26 has 100 good edges among 105, exceeding the proposed 84. A counting argument proves 100 is optimal. | [No prior public disproof found as of 2026-12-05](proofs/mse-5097514/README.md#prior-work-search) |
 | [AutoGraphForge f1c51f7c](proofs/autographforge-f1c51f7c/) | A 20-vertex cubic planar graph has two-rainbow domination number 10 under both coloring conventions and matching number 9. | [No prior public disproof found as of 2026-12-04](proofs/autographforge-f1c51f7c/prior-work.md) |
 | [AutoGraphForge 751f4064](proofs/autographforge-751f4064/) | On an 18-vertex cubic planar graph, a smallest maximal matching has 7 edges and a smallest total dominating set has 6 vertices. | [Adam Vajda's earlier 18-vertex disproof](https://github.com/vjdad4m/maths/commit/8dc5a722cbc27e7a838f6af83b71c742abf9f58b) |
