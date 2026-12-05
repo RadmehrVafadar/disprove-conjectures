@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\date{December 5, 2026}
+\title{A three-part resolving partition for the fullerene $F_4[1]$}
+\author{}
+\begin{document}
+\maketitle
+In a connected graph the distance from a vertex to a nonempty set is the length of a shortest path from the vertex to that set.
+A partition resolves the graph if its ordered distances distinguish every vertex.
+The least possible number of parts is the partition dimension, $\operatorname{pd}$.
+Mehreen, Farooq and Akhter conjectured that $\operatorname{pd}(F_4[n])=4$ for all integers $n\ge1$ \cite[Conjecture 3.2]{MFA}.
+
+\begin{theorem}
+The graph $F_4[1]$ has partition dimension three.
+\end{theorem}
+\begin{proof}
+Use the indices of Figure 4 in \cite{MFA}, specialized to $n=1$.
+The rows $x,b$ are paths on five vertices and $y,z$ are paths on three.
+Add $x_1b_1,x_3b_3,x_5b_5,x_2y_1,x_4y_3,b_2z_1,b_4z_3,y_2z_2$.
+At the left end add $a_1x_1,a_1b_1,a_1a_2$, the triangle $a_2a_3a_4$, and $a_3y_1,a_4z_1$.
+At the right end add $a_5x_5,a_5b_5,a_5a_6$, the triangle $a_6a_7a_8$, and $a_7y_3,a_8z_3$.
+These edges describe all 24 vertices of the designated graph.
+
+The table gives a partition and its distance certificate.
+For each vertex row, entries run in increasing index order.
+The three digits of each entry give distances to the three parts.
+The position of its unique zero assigns the vertex to its part.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Row & Distance triples in index order\\
+\midrule
+$a$ & \texttt{501 402 401 301 061 052 041 042}\\
+$b$ & \texttt{410 320 230 140 051}\\
+$x$ & \texttt{510 420 330 240 150}\\
+$y$ & \texttt{310 220 130}\\
+$z$ & \texttt{210 120 031}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each digit position, its values at the ends of every listed edge differ by at most one.
+Every vertex with a positive value has a neighbor whose value is one smaller.
+The first condition bounds below the length of any path to the zero set, and the second gives a path attaining the bound.
+Thus all three columns give shortest distances.
+The 24 triples are distinct, so the three nonempty parts resolve the graph.
+Lemma 3.2 of \cite{MFA} gives the matching lower bound.
+\end{proof}
+\begin{thebibliography}{1}
+\bibitem{MFA} N. Mehreen, R. Farooq and S. Akhter,
+\href{https://doi.org/10.3934/Math.2018.3.343}{On partition dimension of fullerene graphs},
+\emph{AIMS Mathematics} \textbf{3} (2018), 343--352.
+\end{thebibliography}
+\end{document}
