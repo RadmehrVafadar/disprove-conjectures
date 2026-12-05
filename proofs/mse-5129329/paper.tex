@@ -1,0 +1,71 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries A strict local minimum for total Euclidean distance}\\[3pt]
+{\normalsize on the square lattice}\\[6pt]
+December 5, 2026
+\end{center}
+
+For a finite set $S\subset\mathbb Z^2$, let $F(S)$ be the sum of the Euclidean distances between its unordered pairs of distinct points.
+NPC-NOOB conjectured that every set whose total exceeds that of another set of the same size admits a single-point replacement that decreases its total~\cite{question}.
+
+\textbf{Theorem.}
+The twelve points of a $4\times3$ rectangle form a strict local minimum of $F$, and another twelve-point set has a lower total.
+
+\textit{Proof.}
+Take $R=\{0,1,2,3\}\times\{0,1,2\}$ and obtain $Q$ from $\{0,1,2,3\}^2$ by deleting the four corners.
+The table records the number of pairs at each squared distance.
+\[
+\begin{array}{c|rrrrrrrr}
+s&1&2&4&5&8&9&10&13\\\hline
+R&17&12&10&14&4&3&4&2\\
+Q&16&14&8&16&4&4&4&0
+\end{array}
+\]
+Consequently $F(R)-F(Q)=2(1-\sqrt2-\sqrt5+\sqrt{13})>19/10$.
+The last inequality follows from $\sqrt2<1.415$, $\sqrt5<2.237$, and $\sqrt{13}>3.605$.
+
+Suppose $p\in R$ is replaced by $q\in\mathbb Z^2\setminus R$.
+The change in total is
+\[
+\Delta(p,q)=\sum_{v\in R\setminus\{p\}}
+  \bigl(\|q-v\|_2-\|p-v\|_2\bigr).
+\]
+It suffices to check the $18$ destinations
+$B=\bigl(([-1,4]\times[-1,3])\cap\mathbb Z^2\bigr)\setminus R$.
+Clamping an exterior point to that box leaves it outside $R$ and weakly decreases its distance to every retained point.
+The rectangle's two reflection axes reduce the removed point to four possibilities.
+
+For each removed point $p$ and destination $q$, let $m_s$ count squared distances $s$ from $q$ to the retained points minus those from $p$.
+Put $l_s=\lfloor\sqrt{10^6s}\rfloor$ and let $h_s=l_s$ if $l_s^2=10^6s$, or $h_s=l_s+1$ otherwise.
+Then $1000\Delta(p,q)\ge\sum_s\min(m_sl_s,m_sh_s)$.
+Taking the minimum of these integers over the $18$ destinations gives
+\[
+\begin{array}{c|rrrr}
+p&(0,0)&(0,1)&(1,0)&(1,1)\\\hline
+\mathrm{lower\ bound\ on\ }1000\Delta&206&3841&5767&9927
+\end{array}
+\]
+Thus every replacement increases $F(R)$ by at least $206/1000$.
+\hfill$\square$
+
+\textit{Prior work.}
+Demaine et al.\ studied the Manhattan-distance analogue and discussed the Euclidean variant separately~\cite{towns}.
+The local-replacement question is item 1 in the October 31 revision of the source and was item 2 in its original version.
+
+\begin{thebibliography}{9}
+\bibitem{question}
+NPC-NOOB, \href{https://math.stackexchange.com/q/5129329}{Optimization of total distance between $k$ points},
+Mathematics Stack Exchange, March 19, 2026. \href{https://math.stackexchange.com/posts/5129329/revisions}{Revision history}.
+\bibitem{towns}
+E.~D. Demaine et al., \href{https://erikdemaine.org/papers/MinAvgDistance_CGTA/paper.pdf}{Integer point sets minimizing average pairwise $L_1$ distance},
+\emph{Computational Geometry} 44 (2011), 82--94, Section 6.
+\end{thebibliography}
+\end{document}

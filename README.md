@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [NPC-NOOB, MSE 5129329](proofs/mse-5129329/) | A twelve-point rectangle is a strict local minimum for total Euclidean distance under every one-point replacement. A different twelve-point set has a smaller total. | [No prior public disproof found as of 2026-12-05](proofs/mse-5129329/README.md#prior-work-search) |
 | [Behtoei and Omoomi, Conjecture 4](proofs/behtoei-omoomi-conjecture-4/) | Both complete factors have locating chromatic number 64. Their Cartesian product needs at least 68 colors, exceeding the proposed 67. | [No prior public disproof found as of 2026-12-05](proofs/behtoei-omoomi-conjecture-4/README.md#prior-work) |
 | [Behtoei and Omoomi, Conjecture 2](proofs/behtoei-omoomi-conjecture-2/) | A seven-color locating coloring of the 25-vertex rook graph contradicts the predicted eight colors. | [No prior public disproof found as of 2026-12-05](proofs/behtoei-omoomi-conjecture-2/PRIOR_WORK.md) |
 | [MSE 3431835, ellipsoid orthants](proofs/mse-3431835/) | A four-dimensional correlation ellipsoid has a rational point outside the radius-four ball in every orthant, with every coordinate of magnitude greater than one. | [No prior public disproof found as of 2026-12-05 for the every-coordinate formulation](proofs/mse-3431835/README.md#prior-work) |
