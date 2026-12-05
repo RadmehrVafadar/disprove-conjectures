@@ -105,6 +105,11 @@ The controls include the identity matrix, an indefinite matrix, and a matrix wit
 
 ## Prior work
 
+The [Lean proof](Proof.lean) verifies positive definiteness and the point in every orthant over any linearly ordered field.
+The [paper](paper.pdf) also proves minimality of the dimension under the every-coordinate interpretation. [LaTeX source](paper.tex)
+
+### Literature and archive searches
+
 No prior public disproof found as of 2026-12-05 for the conjecture with the every-coordinate requirement.
 
 - The post, two original comments, revision history, answers and linked questions were checked.
