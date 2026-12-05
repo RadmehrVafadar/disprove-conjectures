@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Two interior critical points for a square-root objective}\\[5pt]
+December 5, 2026
+\end{center}
+
+In a 2024 question, dawo~\cite{source} conjectured that for $C>0$ the function
+\[
+F(p_1,\ldots,p_n)=Cp_1+\sum_{j=1}^n\sqrt{1-p_j}\prod_{l=j+1}^n p_l
+\]
+has only one critical point in $[0,1]^n$.
+The question formulates this as a claim about solutions to the first-order conditions.
+
+\textbf{Theorem.}
+For $n=2$ and $C=840/2197$, the function $F$ has exactly two interior stationary points.
+One is a saddle and the other is a strict local maximum.
+
+\textit{Proof.}
+Write $p=p_1$, $q=p_2$, $a=\sqrt{1-p}$ and $b=\sqrt{1-q}$.
+In the open square all four variables lie strictly between zero and one, and the two partial derivatives are
+\[
+F_p=C-\frac{q}{2a},\qquad F_q=a-\frac1{2b}.
+\]
+The equations $q=2Ca$ and $2ab=1$ hold in both rows of the table.
+\[
+\begin{array}{c|cccc}
+ &p&q&a&b\\\hline
+1&87/256&105/169&13/16&8/13\\
+2&27/196&120/169&13/14&7/13
+\end{array}
+\]
+To see that these exhaust the interior solutions, eliminate $b$ from
+$1-b^2=2Ca$ and $2ab=1$.
+The resulting cubic factors as
+\[
+2197\bigl(8Ca^3-4a^2+1\bigr)=(16a-13)(14a-13)(30a+13).
+\]
+Its positive roots give the two displayed points.
+At either point $F_{pp}=-q/(4a^3)<0$ and
+\[
+\det D^2F=\frac{q}{16a^3 b^3}-\frac1{4a^2}=\frac{4a^2-3}{8a^2}.
+\]
+The determinant is negative in the first row and positive in the second, proving the classifications.\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{source} dawo, \href{https://math.stackexchange.com/q/4848081}{\emph{Sublinear growth of an optimal value}}, Mathematics Stack Exchange, question 4848081, January 20, 2024, item 2.
+\end{thebibliography}
+\end{document}

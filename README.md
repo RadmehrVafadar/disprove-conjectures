@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [dawo, MSE 4848081, item 2](proofs/mse-4848081/) | With two variables and $C=840/2197$, two distinct interior points solve the first-order conditions. | [No prior public disproof found as of 2026-12-05](proofs/mse-4848081/README.md#prior-work-search) |
 | [Mehreen, Farooq and Akhter, Conjecture 3.2](proofs/mehreen-farooq-akhter-conjecture-3-2/) | Three parts resolve all 24 vertices of the fullerene $F_4[1]$. The conjecture predicts four. | [No prior public disproof found as of 2026-12-05](proofs/mehreen-farooq-akhter-conjecture-3-2/PRIOR_WORK.md) |
 | [Mehreen, Farooq and Akhter, Conjecture 3.1](proofs/mehreen-farooq-akhter-conjecture-3-1/) | Three parts resolve all 48 vertices of the fullerene $F_3[5]$. The conjecture predicts four. | [No prior public disproof found as of 2026-12-05](proofs/mehreen-farooq-akhter-conjecture-3-1/PRIOR_WORK.md) |
 | [Nicola Sottocornola, MSE 5013676](proofs/mse-5013676/) | A continuously differentiable, strictly decreasing function gives a unique maximum of $92/81$ inside the square. Its largest boundary value is $10/9$. | [No prior public disproof found as of 2026-12-05](proofs/mse-5013676/README.md#prior-work-search) |
