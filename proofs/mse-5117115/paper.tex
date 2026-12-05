@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries When is a shortest move optimal in biased tug-of-war?}\\[4pt]
+{\normalsize A finite counterexample and the sharp universal threshold}
+\end{center}
+
+On a finite, simple, connected, undirected graph, a token starts at a vertex and
+stops on first reaching a designated target $z$.
+At each turn an independent coin selects the minimizer with probability $p$
+and the maximizer with probability $q=1-p$.
+The selected player moves the token to a neighbor.
+The players minimize and maximize the expected number of moves to $z$.
+The question of dgeyfman~\cite{question} asks whether above a universal
+probability every optimal minimizing move reduces distance to $z$ and proposes
+$2-\sqrt2$ as the least such threshold.
+
+\begin{theorem}
+At $p=3/5>2-\sqrt2$, a graph on thirteen vertices has a unique optimal
+minimizing move that preserves distance to the target.
+\end{theorem}
+\begin{proof}
+Use the cycle $0,1,\ldots,6,0$ and attach the path $1,7,8,\ldots,12$.
+These edges give a simple connected graph.
+Take $0$ as the start and $z=3$ as the target.
+Distances at $0,1,6$ are respectively $3,2,3$.
+The probability inequality follows from $(7/5)^2<2$.
+
+Let $D=461457$.
+In vertex order, the following table defines a function $A$.
+\[
+\begin{array}{c|rrrrrrr}
+u&0&1&2&3&4&5&6\\ \hline
+A(u)&4798090&4344490&2199253&0&1761925&3251170&4331395\\[3pt]
+u&7&8&9&10&11&12&\\ \hline
+A(u)&6408703&8351380&10111753&11598670&12675403&13136860&
+\end{array}
+\]
+Direct substitution at each $u\ne3$ gives
+\[
+5A(u)=5D+3\min_{v\sim u}A(v)+2\max_{v\sim u}A(v).
+\]
+For instance the extrema at $0$ are attained at $6$ and $1$, respectively.
+Put $V=A/D$ and write $T$ for the first hitting time.
+If the minimizer always chooses a least-value neighbor, then
+$V(X_{T\wedge k})+T\wedge k$ is a supermartingale.
+Nonnegativity and monotone convergence imply $\mathrm{E} T\le V(X_0)$.
+If the maximizer chooses a greatest-value neighbor, the stopped process is a
+submartingale.
+When $\mathrm{E} T<\infty$, boundedness of $V$ and $V(z)=0$ give
+$\mathrm{E} V(X_{T\wedge k})\to0$, hence $\mathrm{E} T\ge V(X_0)$.
+The latter bound also holds when $\mathrm{E} T=\infty$.
+Thus $V$ is the game value.
+Finally,
+\[
+ V(1)-V(6)=\frac{4344490-4331395}{461457}=\frac{485}{17091}>0 .
+\]
+The minimizer must move to $6$ to attain the value.
+\end{proof}
+
+The original post analyzed a pentagon with a pendant path.
+In a comment, vitamancy suggested longer odd cycles with traps at every
+internal vertex of the short arc~\cite{question}.
+The witness above uses a single pendant path.
+The next result determines the full range in which such detours can occur
+above $p=1/2$.
+
+\newpage
+\begin{theorem}
+The least universal threshold is $p_*=(3-\sqrt3)/2$.
+At equality every optimal minimizing move also decreases distance.
+\end{theorem}
+\begin{proof}
+The case $p=1$ is immediate.
+For $1/2<p<1$, set $c=(p-q)^{-1}$ and $r=q/p$.
+Always following a shortest path when allowed to move decreases distance by at
+least $p-q$ in conditional expectation until absorption.
+Stopping at $T\wedge k$ gives $\mathrm{E}[T\wedge k]\le c\,d(x,z)$.
+Hence the increasing finite-horizon values converge to a bounded function $V$.
+Passing to the limit in their recurrence gives $V(z)=0$ and
+$V(x)=1+p\min_{y\sim x}V(y)+q\max_{y\sim x}V(y)$ for $x\ne z$.
+The stopping argument above identifies $V$ with the game value.
+
+Suppose an optimal move $x_0x_1$ fails to decrease $L=d(x_0,z)$.
+Continue to a least-value neighbor until $x_t=z$, which occurs since each
+move reduces value by at least one.
+Then $t-1\ge d(x_1,z)\ge L$.
+Writing $\Delta_i=V(x_{i-1})-V(x_i)$, the previous vertex is available to the
+maximizer, so $\Delta_1\ge1$ and $p\Delta_{i+1}\ge1+q\Delta_i$.
+Thus $\Delta_{i+1}\ge c-(c-1)r^i$.
+Summing gives
+\[
+ V(x_1)>Lc-(c-1)\frac r{1-r}=Lc-\frac{2q^2}{(p-q)^2}.
+\]
+Optimality gives $V(x_1)\le (L-1)c$ by comparison with a shortest-path
+neighbor.
+This contradicts the last inequality whenever $2q^2\le p-q$, or $p\ge p_*$.
+
+For sharpness, fix $1/2<p<p_*$, so $1/\sqrt3<r<1$.
+Join a start vertex to $z$ by two internally disjoint arcs of lengths $L,L+1$.
+Attach a path of length $L$ to the first short-arc vertex $a$.
+On the path from $z$ through $a$ to its leaf, of length $R=2L-1$, assign
+$U_0=0$ and $U_j-U_{j-1}=c-(c-1)r^{R-j}$.
+These positive increments satisfy the Bellman recurrence and equal one at the leaf.
+The vertex $a$ has index $d=L-1$.
+On the other route from $a$ through the start to $z$, of length $m=L+2$,
+assign $X_0=U_d$ and differences $D_i=X_{i-1}-X_i$ by
+\[
+D_1=c+(U_d-mc)\frac{1-r}{1-r^m}, \qquad
+D_i=c+(D_1-c)r^{i-1}.
+\]
+Their sum is $U_d$, hence $X_m=0$, and $pD_{i+1}=1+qD_i$.
+The finite geometric sum gives $|U_d-dc|\le(c-1)r^L/(1-r)$.
+As $L\to\infty$, the increments on both sides of $a$ tend to $c$, while
+\[
+D_1\to c(3r-2),\quad D_2\to c[1-3r(1-r)],\quad
+D_1+D_2\to c(3r^2-1).
+\]
+The first limit lies in $(-c,c)$ and the last two are positive.
+For sufficiently large $L$ this gives $U_{d-1}<X_1<U_{d+1}$ at $a$,
+$X_0>X_2$ at the start, and $0<D_2\le\cdots\le D_m$ elsewhere.
+These comparisons verify every Bellman equation and all values are nonnegative.
+The unique optimal move from $X_1$ goes to $X_2$ on the longer arc,
+preserving distance $L$.
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\bibitem{question} dgeyfman, \href{https://math.stackexchange.com/q/5117115}{Conjecture of behavior of a 2-player stochastic game on a graph},
+Math.\ Stack Exchange (2025), with a comment by vitamancy (2026).
+\bibitem{peres} Y.~Peres, O.~Schramm, S.~Sheffield and D.~B.~Wilson,
+\href{https://arxiv.org/abs/math/0605002}{Tug-of-war and the infinity Laplacian}, J.\ Amer.\ Math.\ Soc.\ 22 (2009), 167--210.
+\bibitem{fu} Y.~Fu, A.~Hammond and G.~Pete,
+\href{https://arxiv.org/abs/2206.08300}{Stake-governed tug-of-war and the biased infinity Laplacian}, arXiv:2206.08300.
+\end{thebibliography}
+\end{document}

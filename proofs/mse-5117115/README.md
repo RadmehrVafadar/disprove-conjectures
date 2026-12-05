@@ -59,6 +59,12 @@ ruff check proofs/mse-5117115
 The checker reads [the graph and certificate](witness.json), validates the hypotheses, computes graph distances, and checks every Bellman equation.
 The tests independently reconstruct the fractions using the two path recurrences, exercise a path whose optimal move decreases distance, and reject malformed or inadmissible games and an incorrect certificate.
 
+The [Lean proof](Proof.lean) verifies the finite counterexample against opponents whose strategies may depend on the entire observed history.
+From vertex 6 one strategy bounds every truncated expected duration by $4331395/461457$.
+From vertex 1 a delaying strategy already forces a strictly larger expected duration within 94 turns.
+Taking increasing limits gives the strict separation for unrestricted hitting times.
+The [paper](paper.pdf) contains both the finite counterexample and the mathematical proof of the sharp threshold for all graphs. [LaTeX source](paper.tex)
+
 ## Prior work
 
 No prior public disproof found as of December 5, 2026 UTC.
