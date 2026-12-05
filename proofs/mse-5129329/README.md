@@ -60,6 +60,7 @@ python -B proofs/mse-5129329/verify.py
 python -B -m unittest discover -s proofs/mse-5129329 -v
 ~~~
 
+The [Lean proof](Proof.lean) verifies the Euclidean distance bounds and reduces every exterior lattice replacement to a point on the border tested below.
 The checker enumerates all 216 moves from the full rectangle and certifies a lower bound of $1906/1000$ for the competing total-distance gap.
 The tests include a set with a genuinely improving move, a globally optimal pair, unequal cardinalities, repeated points, nonintegral coordinates and signed root bounds.
 An independent calculation bounded each distance separately by bisection with denominator $10^8$ before adding all 66 pair distances for each replacement.
