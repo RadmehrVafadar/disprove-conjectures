@@ -54,6 +54,7 @@ The checker enumerates every smaller multiplier, matching decimal digits from ri
 It verifies both minimal values and the common power-of-ten scale before reporting periodic ratios.
 The tests cover the witness, both bounded behaviors listed by Morga, invalid starting values, and invalid scaling certificates.
 An independent test enumerates every choice of digit positions for a collection of inputs.
+The Lean theorem proves the least-multiplier recurrence at every index and rules out each proposed ratio behavior. [Formal proof](Proof.lean) · [Paper](paper.pdf) · [LaTeX source](paper.tex)
 
 ## Prior work
 

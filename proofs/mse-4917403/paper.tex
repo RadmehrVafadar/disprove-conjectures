@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Alternating ratios in a decimal recurrence}\\[6pt]
+December 5, 2026
+\end{center}
+
+\paragraph{The conjecture.}
+For positive integers $a,b$, let $F(a,b)$ be the least proper multiple $qb$,
+$q\ge2$, whose decimal digits contain those of $a$ in order, possibly with gaps.
+Set $a_{n+2}=F(a_n,a_{n+1})$.
+Morga~\cite{morga} conjectured that for any starting pair the successive ratios
+$a_{n+1}/a_n$ eventually equal $10$, alternate between $2$ and $5$, or tend to infinity.
+The motivating pair $(1,3)$ has its own question and OEIS entry~\cite{oeis}.
+
+\begin{theorem}
+Starting from $(a_1,a_2)=(1,25)$ gives
+\[
+ a_{2j+1}=100^j,\qquad a_{2j+2}=25\cdot100^j\qquad(j\ge0).
+\]
+Consequently the ratios alternate between $25$ and $4$ forever.
+\end{theorem}
+
+\begin{proof}
+The first proper multiples of $25$ are $50,75,100$.
+Only the third contains the digit $1$, giving $F(1,25)=100$.
+A proper multiple of $100$ has the decimal form $q00$, where $q\ge2$.
+Since neither digit of $25$ is zero, $25$ can occur as a subsequence of $q00$
+precisely when it occurs in $q$.
+The least such $q$ is $25$ itself: a one-digit number cannot contain two digits,
+and the only two-digit number containing $2$ followed by $5$ is $25$.
+Thus $F(25,100)=2500$.
+
+For decimal strings $u,v$ and $d\ge0$, $u$ is a subsequence of $v$ if and only if
+$u0^d$ is a subsequence of $v0^d$, where $0^d$ denotes a string of $d$ zeros.
+Any match of $u$ extends by the last $d$ zeros.
+Conversely, a match of $u0^d$ leaves at least $d$ positions after the matched
+copy of $u$, placing that copy entirely in $v$.
+Applying this to $a$ and $qb$ proves that the eligible multipliers $q$ are
+the same at $(a,b)$ and $(100a,100b)$.
+In particular $F(100a,100b)=100F(a,b)$ whenever $F(a,b)$ exists.
+
+The first two steps replace $(1,25)$ by $(100,2500)=100(1,25)$.
+Induction now gives the stated formula, including the least required multiple
+at every step.
+The two ratios $25$ and $100/25=4$ occur infinitely often and are bounded.
+They violate all three proposed alternatives.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{morga}
+B. Morga, \href{https://math.stackexchange.com/q/4917403}{Mathematics Stack Exchange question 4917403},
+May 16, 2024, second conjecture (arbitrary starting pairs).
+\bibitem{oeis}
+B. Morga, \href{https://oeis.org/A372880}{OEIS A372880}, 2024.
+The entry records the starting pair $(1,3)$ and discusses $(1,2)$.
+\end{thebibliography}
+\end{document}
