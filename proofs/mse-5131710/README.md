@@ -4,6 +4,9 @@ Yiyuan Pan asked whether total unimodularity of the two-block matrix in a planni
 The example below satisfies the entry constraints and the two-block premise.
 Its three-block matrix has a minor of determinant $-2$. [Original question, April 5, 2026](https://or.stackexchange.com/q/13545) · [Mathematics crosspost](https://math.stackexchange.com/q/5131710)
 
+The one-page paper contains a signed-incidence proof for the two-block matrix and the two nonzero terms of the three-block determinant. [Paper](paper.pdf) · [LaTeX](paper.tex)
+The Lean theorem verifies the admissible triples, every two-block square minor, and the specified determinant at three blocks. [Lean proof](Proof.lean)
+
 ## Statement and witness
 
 A matrix is totally unimodular (TU) if every square minor has determinant in $\{-1,0,1\}$.

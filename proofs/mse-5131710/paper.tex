@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Total unimodularity can fail at the third stage}\\[5pt]
+December 5, 2026
+\end{center}
+
+A matrix is \emph{totally unimodular} (TU) if every square submatrix has determinant
+in $\{0,1,-1\}$.
+Pan's conjecture~\cite{pan,cross} concerns $p\times c$ matrices $E,P_1,P_2$,
+where $p,c>0$ and each entry triple belongs to
+\[
+ \{(0,0,0),(0,1,0),(0,0,1),(1,0,0),(1,0,1),(-1,0,0),(-1,1,0)\}.
+\]
+Let $A_T$ have $T$ diagonal blocks $F$, superdiagonal blocks $G$, and zeros elsewhere, where
+\[
+ F=\begin{bmatrix}-I_p&-E\\-I_p&P_1\\I_p&P_2\\0&1_c^\top\end{bmatrix},
+ \qquad G=\begin{bmatrix}I_p&0\\0&0\\0&0\\0&0\end{bmatrix}.
+\]
+Here $1_c^\top$ is the row of $c$ ones.
+Pan conjectured that if $A_2$ is TU, then $A_T$ is TU for every positive integer $T$.
+
+\textbf{Theorem.}
+Set $p=3$, $c=2$, $P_1=P_2=0$ and
+$E=\left[\begin{smallmatrix}0&1\\0&-1\\1&0\end{smallmatrix}\right]$.
+Then $A_2$ is TU and $A_3$ has a minor of determinant $-2$.
+
+\textit{Proof.}
+The triples used are $(0,0,0)$, $(1,0,0)$, and $(-1,0,0)$.
+In $A_2$, the two middle row blocks at each stage supply twelve signed unit rows.
+Upon their deletion, the first three columns are signed unit columns.
+Deleting a signed unit row or column preserves the TU test, by cofactor expansion.
+Name the remaining columns $a,b,c,d,e,f,g$ in order and multiply them by
+$(-1,1,1,-1,-1,1,-1)$ respectively.
+The eight remaining rows each have $-1$ at the tail and $1$ at the head of an arrow in this list.
+\[
+ b\to c,\quad d\to b,\quad e\to a,\quad a\to b,\quad
+ c\to g,\quad g\to d,\quad f\to e,\quad g\to f .
+\]
+In a square submatrix, either a row has at most one nonzero and cofactor expansion applies,
+or every row sums to zero and the matrix is singular.
+Induction proves total unimodularity, and the sign changes preserve absolute determinants.
+
+In $A_3$ take rows $(2,3,10,11,12,13,21,23,30)$ and columns
+$(4,5,7,8,10,11,13,14,15)$, indexed from one.
+The table lists the two nonzeros in each row of the resulting minor.
+A signed index gives the column position and the sign of its entry.
+\[
+\begin{array}{c|rrrrrrrrr}
+ \mbox{row in minor}&1&2&3&4&5&6&7&8&9\\\hline
+ \mbox{first entry}&+2&-1&+1&-5&-3&-4&-6&-7&+8\\
+ \mbox{second entry}&+3&+4&+2&+6&+5&+7&-9&-8&+9
+\end{array}
+\]
+Either choice in row one forces all further choices around the cycle of occupied positions.
+The only nonzero terms use the column permutations
+$(2,4,1,5,3,7,6,8,9)$ and $(3,1,2,6,5,4,9,7,8)$.
+Both are odd, and both products of entries equal $1$.
+The determinant is $-1-1=-2$. \hfill$\square$
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{pan} Y. Pan, \emph{Is a block upper bidiagonal matrix TUM for all $T$ if its
+two-block unit is TUM?}, \href{https://or.stackexchange.com/q/13545}{Operations Research Stack Exchange 13545}, April 5, 2026.
+\bibitem{cross} Y. Pan, \emph{Mathematics crosspost of the two-block conjecture},
+\href{https://math.stackexchange.com/q/5131710}{Mathematics Stack Exchange 5131710}, April 6, 2026.
+\end{thebibliography}
+\end{document}
