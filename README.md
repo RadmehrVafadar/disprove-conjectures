@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [Bryle Morga, MSE 4917403, all starting pairs](proofs/mse-4917403/) | The decimal subsequence recurrence starting at $(1,25)$ alternates between ratios 25 and 4 forever. | [No prior public disproof found as of 2026-12-05](proofs/mse-4917403/README.md#prior-work) |
 | [Omar and Bouchou, Conjecture 2, connected form](proofs/omar-bouchou-2024-conjecture-2/) | Three copies of $K_4$ joined by a triangle have minimum degree 3 and outer-independent double Roman domination number $14>12+1$. | [No prior public disproof found as of 2026-12-05](proofs/omar-bouchou-2024-conjecture-2/prior-work.md) |
 | [dgeyfman, MSE 5117115](proofs/mse-5117115/) | On a 7-cycle with a six-edge tail, the unique optimal first move at $p=3/5$ preserves distance. The sharp universal threshold is $(3-\sqrt{3})/2$. | [No prior public disproof found as of 2026-12-05](proofs/mse-5117115/README.md#prior-work) |
 | [AutoGraphForge 6888743e](proofs/autographforge-6888743e/) | Three triangular prisms joined in a ring give a connected cubic graph with double Roman domination number 16 and independence number 6, so $48>47$. | [No prior public disproof found as of 2026-12-05](proofs/autographforge-6888743e/prior-work.md) |
