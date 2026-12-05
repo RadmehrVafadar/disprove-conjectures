@@ -47,6 +47,7 @@ Among the nine distinct corners only $(r,r)$ is interior, and its value exceeds 
 ## Replay
 
 From the repository root, run the exact checker and tests.
+The [Lean proof](Proof.lean) derives both pieces of the derivative, proves strict decrease on the interval, and bounds every boundary value below the interior witness.
 
 ~~~sh
 python -B proofs/mse-5013676/verify.py
