@@ -16,7 +16,7 @@ def rotation : List (List Nat) := [[1,7,6], [0,9,8], [3,11,10], [12,13,2], [15,5
     [8,3,10], [11,3,8], [16,4,17], [6,7,4], [5,14,17], [14,5,16]]
 
 theorem hypotheses : graph.cubicPlanar := by
-  refine ⟨?_, ?_, ?_, ?_, rotation, ?_⟩ <;> native_decide
+  refine ⟨?_, ?_, ?_, Or.inr ⟨graph, rotation, rfl, ?_, ?_, ?_, ?_⟩⟩ <;> native_decide
 
 private theorem matchingLower (m : BitVec 27) :
     graph.maximalMatching m = true → (7 : BitVec 28) ≤ cardBV m := by

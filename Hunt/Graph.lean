@@ -125,10 +125,16 @@ def sphereRotation (g : Graph) (rot : List (List Nat)) : Bool :=
     row.Nodup && row.all (g.adj v) && (g.neighbors v).all row.contains) &&
     g.order + g.faces rot == g.edges.length + 2
 
+/-- A nonempty planar graph extends on the same vertices to a connected
+    planar graph by drawing bridges between its components in the outer face.
+    In the other direction, deleting the added edges preserves planarity. -/
+def planar (g : Graph) : Prop :=
+  g.order = 0 ∨ ∃ (h : Graph) (rot : List (List Nat)), h.order = g.order ∧
+    h.simple = true ∧ h.connected = true ∧ g.edges.all h.edges.contains = true ∧
+    h.sphereRotation rot = true
+
 def cubicPlanar (g : Graph) : Prop :=
-  g.simple = true ∧ 2 ≤ g.order ∧ g.connected = true ∧
-  g.vertices.all (fun v => g.degree v == 3) = true ∧
-  ∃ rot, g.sphereRotation rot = true
+  g.simple = true ∧ 2 ≤ g.order ∧ g.vertices.all (fun v => g.degree v == 3) = true ∧ g.planar
 
 def tally {w : Nat} : List Bool → BitVec w
   | [] => 0

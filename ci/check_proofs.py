@@ -132,6 +132,7 @@ def main():
         if not re.search(rf"\bversion {re.escape(pin)}(?:,|\s|\))", version):
             raise ValueError(f"expected Lean {pin}, found {version.strip()}")
         run(["lake", "build"])
+        run(["lake", "env", "lean", "-DwarningAsError=true", "ci/TestGraph.lean"])
     failures = []
     verified = []
     for name in names:

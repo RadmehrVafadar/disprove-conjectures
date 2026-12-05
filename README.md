@@ -37,6 +37,8 @@ python ci/check_proofs.py paper
 The paper check uses Tectonic when available and otherwise uses pdfLaTeX.
 The Lean check builds shared definitions, compiles each theorem with warnings treated as errors, and inspects its transitive axioms.
 The finite computations use Lean's native evaluation and verified bitvector tactics.
+The planar graph formalization permits disconnected graphs, as the catalog does.
+Its rotation certificates exhibit a connected planar graph on the same vertices that contains all witness edges.
 
 ## Verification after publication
 

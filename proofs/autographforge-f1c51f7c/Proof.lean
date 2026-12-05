@@ -35,7 +35,7 @@ def rotation : List (List Nat) := [[5, 12, 19], [5, 3, 4], [3, 5, 4], [1, 2, 4],
     [17, 19, 18], [18, 14, 16], [15, 17, 16], [0, 13, 16]]
 
 theorem hypotheses : graph.cubicPlanar := by
-  refine ⟨?_, ?_, ?_, ?_, rotation, ?_⟩ <;> native_decide
+  refine ⟨?_, ?_, ?_, Or.inr ⟨graph, rotation, rfl, ?_, ?_, ?_, ?_⟩⟩ <;> native_decide
 
 private theorem matchingUpper (s : BitVec 30) :
     graph.matching s = true → cardBV s ≤ (9 : BitVec 31) := by
