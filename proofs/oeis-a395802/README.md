@@ -1,5 +1,9 @@
 # A 23-cell shell around a 31-cell hole
 
+**Withdrawn from the hunt's count of new disproofs.**
+Triviality published the same 31-cell hole on September 20, 2026, and a November 29 public contribution gave the same infinite family.
+The coordinates and checker below provide an independent verification. [September proof](https://github.com/sharonbasovich/norththehackers/blob/5d1ab5953561468ede0175476ed2f0c98ed80995/apps/web/lib/published-proofs.ts) · [November extension](https://github.com/sharonbasovich/norththehackers/pull/13)
+
 Peter Exley's conjecture for OEIS A395802 gives an upper bound of 29 cells for a hole enclosed by a 23-cell shell in the trihexagonal tiling.
 The shell below encloses 31 cells.
 
@@ -53,13 +57,13 @@ ruff check proofs/oeis-a395802
 ruff format --check proofs/oeis-a395802
 ```
 
-## Prior-work check
+## Earlier public disproofs
 
-On 2026-12-04, searches covered `A395802`, Peter Exley, the floor formula, trihexagonal and kagome shells, the triangular vertex-face incidence graph, and the terms `31-cell hole`, `23-cell shell`, `9r^2-3r+1` and `12r-1`.
-Targeted searches also covered MathDB, Left to Solve, arXiv and MathOverflow.
-The OEIS entry still presents the formula as a conjecture and tabulates holes through size 22.
-The author's linked supporting repository returned HTTP 404, which limits the search of that source. [OEIS entry](https://oeis.org/A395802/internal) · [Author's linked repository](https://github.com/pexley-math/oeis-A395802)
+Triviality's September 20 construction uses seven interior hexagonal tiles, 24 interior triangular tiles, 12 boundary hexagonal tiles and 11 exterior triangular tiles.
+It checks shell coverage and the connectedness of the hole, shell and exterior, then derives $31>\lfloor(23^2+6)/18\rfloor=29$. [Published proof and commit](https://github.com/sharonbasovich/norththehackers/commit/5d1ab5953561468ede0175476ed2f0c98ed80995) · [Lean source at that revision](https://github.com/sharonbasovich/norththehackers/blob/5d1ab5953561468ede0175476ed2f0c98ed80995/apps/web/public/proofs/trihexagonal-shell.lean)
 
-Related polyform perimeter work treats triangular, square and hexagonal grids. [Vainsencher and Bruckstein, *On isoperimetrically optimal polyforms*](https://freddy.cs.technion.ac.il/wp-content/uploads/2017/12/On-isoperimetrically-optimal-polyforms.pdf)
+On November 29, 2026, a public pull request extended the construction to every $r\ge2$, with $9r^2-3r+1$ hole cells and $12r-1$ shell cells.
+The $r=3$ instance gives a 73-cell hole in a 35-cell shell, above the predicted capacity of 68. [Dated extension](https://github.com/sharonbasovich/norththehackers/pull/13)
 
-No prior public disproof found as of 2026-12-04.
+The repeat search located these publications through GitHub's public commit and pull request indexes.
+The OEIS history records the original conjecture and the reported terms through size 22. [OEIS revision history](https://oeis.org/history?seq=A395802)
