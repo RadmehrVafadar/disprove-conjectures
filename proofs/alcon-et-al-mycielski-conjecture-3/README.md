@@ -59,3 +59,6 @@ The checker validates both colorings and rules out every smaller proper partitio
 It enumerates partitions by naming each new color at its first occurrence in a fixed vertex order.
 The tests independently enumerate all $4^7$ assignments on $G$, build the 34 lifted edges, and compute neighbor-color masks directly from those edges.
 They also check the equality on $K_2$ and reject a graph with a loop. [Witness](witness.json) · [Prior-work search](PRIOR_WORK.md)
+
+The [Lean proof](Proof.lean) verifies the graph hypotheses, the minimum of five for the base graph and all fifteen vertex signatures in the lifted coloring.
+The [one-page paper](paper.pdf) includes the hand proof excluding four colors. [LaTeX source](paper.tex)

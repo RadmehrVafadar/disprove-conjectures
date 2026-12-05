@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries Five colors for a graph and its Mycielskian}\\[5pt]
+December 5, 2026
+\end{center}
+
+Given a proper vertex coloring $c$ of a finite simple graph, write
+$S(v)=\{c(w):vw\in E\}$.
+The coloring is \emph{neighbor-locating} if distinct vertices of the same
+color have different sets $S(v)$.
+Let $\chi_{NL}$ be the smallest number of colors in such a coloring.
+Alc\'on et al.~\cite{paper} conjectured that
+$\chi_{NL}(\mu(G))=\chi_{NL}(G)+1$ for every graph $G$.
+They proved the upper bound, with equality for all complete multipartite graphs.
+Mojdeh~\cite{follow} proved further equality cases.
+
+\textbf{Theorem.}
+A connected seven-vertex graph $G$ has $\chi_{NL}(G)=5$ and
+$\chi_{NL}(\mu(G))\le5$.
+
+\textit{Proof.}
+Start with a complete bipartite graph with parts $\{v_0,v_1,v_2\}$ and
+$\{v_3,v_4\}$, and attach a triangle $v_2v_5v_6v_2$.
+This gives a simple connected graph with nine edges.
+Equal open neighborhoods force $v_0,v_1$ to have distinct colors $A,B$,
+and $v_3,v_4$ to have distinct colors $C,D$.
+The four colors are all different by the edges between the pairs.
+
+Suppose they suffice.
+After interchanging $v_0,v_1$, we may take $c(v_2)=A$.
+To distinguish $v_2$ from $v_0$, one of $v_5,v_6$ must have color $B$.
+Interchange $v_5,v_6$ and then $v_3,v_4$ if necessary to arrange
+$c(v_5)=B$ and $c(v_6)=C$.
+Now $v_6$ and $v_3$ both have color $C$ and neighbor-color set $\{A,B\}$,
+a contradiction.
+The assignment $(0,1,1,2,3,4,2)$ gives a five-coloring of $G$.
+The color-1 vertices see $\{2,3\}$ and $\{2,3,4\}$, and the color-2 vertices
+see $\{0,1\}$ and $\{1,4\}$.
+All edges have different endpoint colors.
+
+For $\mu(G)$ retain the originals and their edges, introduce a shadow $u_i$
+adjacent to every original neighbor of $v_i$, and join the apex $w$ to all shadows.
+There are 15 vertices and 34 edges.
+Keep the original colors, assign $(4,0,0,3,4,3,0)$ to the shadows in order,
+and give $w$ color 1.
+In the table, a string such as $234$ denotes the set $\{2,3,4\}$.
+\[
+\begin{array}{c|l|l}
+ \mbox{color}&\mbox{vertices in order}&\mbox{neighbor-color sets in order}\\ \hline
+0&v_0,u_1,u_2,u_6&234,\ 123,\ 1234,\ 14\\
+1&v_1,v_2,w&234,\ 0234,\ 034\\
+2&v_3,v_6&014,\ 0134\\
+3&v_4,u_3,u_5&014,\ 01,\ 12\\
+4&v_5,u_0,u_4&012,\ 123,\ 01
+\end{array}
+\]
+The sets in each row omit the row's color and are pairwise distinct.
+Thus these five colors locate all fifteen vertices, whereas the conjecture requires six.
+\hfill$\square$
+
+\begin{thebibliography}{2}\setlength{\itemsep}{0pt}
+\bibitem{paper} L. Alc\'on, M. Gutierrez, C. Hernando, M. Mora and I. M. Pelayo,
+\href{https://doi.org/10.1016/j.tcs.2019.01.039}{Neighbor-locating colorings in graphs},
+\emph{Theor. Comput. Sci.} \textbf{806} (2020), 144--155, Conjecture 3.
+\bibitem{follow} D. A. Mojdeh,
+\href{https://doi.org/10.1016/j.tcs.2022.04.031}{On the conjectures of neighbor locating coloring of graphs},
+\emph{Theor. Comput. Sci.} \textbf{922} (2022), 300--307.
+\end{thebibliography}
+\end{document}
