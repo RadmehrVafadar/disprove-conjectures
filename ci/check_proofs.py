@@ -75,7 +75,14 @@ def prepare_mathlib(names):
             raise ValueError(
                 "the mathlib project and the root require different Lean releases"
             )
-        run(["lake", "exe", "cache", "get", *sorted(imports)], cwd=MATHLIB_PROJECT)
+        compiled = MATHLIB_PROJECT / ".lake/packages/mathlib/.lake/build/lib/lean"
+        missing = sorted(
+            name
+            for name in imports
+            if not compiled.joinpath(*name.split(".")).with_suffix(".olean").is_file()
+        )
+        if missing:
+            run(["lake", "exe", "cache", "get", *missing], cwd=MATHLIB_PROJECT)
         run(["lake", "build", "Hunt"], cwd=MATHLIB_PROJECT)
 
 
