@@ -1,0 +1,6 @@
+{
+  "branches": ["tetrahedron", "triangular prism", "triangular prism"],
+  "red": [2, 7, 12, 18],
+  "blue": [1, 6, 11, 13, 14, 19],
+  "matching": [[0, 19], [1, 5], [2, 4], [6, 12], [7, 10], [8, 11], [13, 14], [15, 18], [16, 17]]
+}
