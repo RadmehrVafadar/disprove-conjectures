@@ -7,6 +7,7 @@ An earlier disproof removes a result from the hunt count even when the witness h
 
 | Conjecture | Witness | Prior-work assessment |
 | --- | --- | --- |
+| [Yiyuan Pan, OR 13545 and MSE 5131710](proofs/mse-5131710/) | A two-block planning matrix is totally unimodular. At three blocks it has a $9$-by-$9$ minor with determinant $-2$. | [No prior public disproof found as of 2026-12-05](proofs/mse-5131710/README.md#prior-work) |
 | [Math777, MO 384320 and MSE 4025645](proofs/mo-384320/) | Five arithmetic progressions define a bijection of the integers. Every branch head lies on one seven-cycle, while $f^{2k}(3)=2+2^k$. | [No prior public disproof found as of 2026-12-05](proofs/mo-384320/README.md#prior-work) |
 | [Bryle Morga, MSE 4917403, all starting pairs](proofs/mse-4917403/) | The decimal subsequence recurrence starting at $(1,25)$ alternates between ratios 25 and 4 forever. | [No prior public disproof found as of 2026-12-05](proofs/mse-4917403/README.md#prior-work) |
 | [Omar and Bouchou, Conjecture 2, connected form](proofs/omar-bouchou-2024-conjecture-2/) | Three copies of $K_4$ joined by a triangle have minimum degree 3 and outer-independent double Roman domination number $14>12+1$. | [No prior public disproof found as of 2026-12-05](proofs/omar-bouchou-2024-conjecture-2/prior-work.md) |
